@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>曲禮小劇場｜毋不敬・儼若思・安定辭・安民哉</title>
+<meta name="description" content="跟著小書童阿禮，用五幕古風可愛動畫讀懂《禮記・曲禮》開篇：毋不敬，儼若思，安定辭。安民哉！">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif-tc@5/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans-tc@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lxgw-wenkai-tc@5/700.css">
+<style id="pageCss">
+:root{
+  --paper:#f6ecd9; --paper2:#efe0c6; --card:#fdf6e6; --cream:#f9f1de;
+  --ink:#40342c; --ink2:#6f5d4f;
+  --cin:#cf4a2e; --cin-d:#a83a24; --ind:#3f5d80; --gold:#e2a63d;
+  --bam:#5f8f57; --peach:#f0a08c; --plum:#a34d68; --teal:#3f7f7a;
+  --serif:"Noto Serif TC","PMingLiU",serif;
+  --kai:"LXGW WenKai TC","Noto Serif TC",serif;
+  --sans:"Noto Sans TC","PingFang TC",sans-serif;
+  --navh:72px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--sans); color:var(--ink); background:var(--paper);
+  background-image:
+    radial-gradient(900px 520px at 8% -4%, rgba(240,160,140,.28), transparent 60%),
+    radial-gradient(820px 560px at 96% 12%, rgba(226,166,61,.22), transparent 62%),
+    radial-gradient(760px 620px at 50% 108%, rgba(95,143,87,.16), transparent 60%);
+  background-attachment:fixed; overflow-x:hidden; line-height:1.7;
+}
+::selection{background:var(--cin);color:var(--cream)}
+*{scrollbar-width:thin;scrollbar-color:#cf4a2e #efe0c6}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--paper2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--cin),var(--gold));border-radius:8px;border:3px solid var(--paper2)}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--cin-d),var(--cin))}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
+/* ---------- nav ---------- */
+#topnav{position:fixed;top:0;left:0;right:0;height:var(--navh);z-index:100;display:flex;align-items:center;gap:18px;padding:0 clamp(14px,3vw,34px);
+  background:rgba(246,236,217,.88);backdrop-filter:blur(10px) saturate(1.3);-webkit-backdrop-filter:blur(10px) saturate(1.3);
+  border-bottom:2px solid rgba(64,52,44,.14)}
+.brand{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.seal{display:inline-grid;place-items:center;width:42px;height:42px;background:linear-gradient(150deg,#d95a35,#b03a22);color:var(--cream);
+  font-family:var(--serif);font-weight:900;font-size:24px;border-radius:9px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);transform:rotate(-4deg)}
+.brand-t{font-family:var(--serif);font-weight:900;font-size:19px;line-height:1.15;display:flex;flex-direction:column}
+.brand-t small{font-family:var(--kai);font-weight:400;font-size:11px;color:var(--ink2);letter-spacing:2px}
+.nav-links{display:flex;gap:4px;margin-left:8px}
+.nav-links a{font-family:var(--kai);font-size:16px;padding:8px 12px;border-radius:10px;border-bottom:3px solid transparent;transition:.25s;color:var(--ink2)}
+.nav-links a:hover{color:var(--cin);background:rgba(207,74,46,.08)}
+.nav-links a.act{color:var(--cin);border-bottom-color:var(--cin);font-weight:700}
+.nav-acts{margin-left:auto;display:flex;align-items:center;gap:10px}
+.music-pill{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:2px solid var(--ink);
+  background:var(--card);font-family:var(--kai);font-size:15px;box-shadow:0 3px 0 var(--ink);transition:.2s;color:var(--ink)}
+.music-pill .m-ico{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bam);color:var(--cream);font-size:13px;transition:.3s}
+.music-pill.off .m-ico{background:var(--ink2);transform:rotate(-12deg)}
+.music-pill.off{opacity:.75}
+.music-pill:hover{transform:translateY(-2px)}
+.music-pill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--ink);border-radius:14px;font-family:var(--kai);font-weight:700;
+  padding:12px 22px;font-size:17px;box-shadow:0 4px 0 var(--ink);transition:transform .15s, box-shadow .15s, filter .2s;line-height:1.2}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--ink);filter:brightness(1.05)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn-primary{background:linear-gradient(135deg,#d95a35,#b03a22);color:var(--cream)}
+.btn-ghost{background:var(--card);color:var(--ink)}
+.btn-sm{padding:8px 16px;font-size:15px;border-radius:11px}
+/* ---------- hero ---------- */
+#hero{position:relative;min-height:100svh;padding:calc(var(--navh) + 34px) clamp(16px,4vw,56px) 40px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.aurora{position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:aur 16s ease-in-out infinite alternate}
+.au1{width:46vw;height:46vw;left:-12vw;top:-10vw;background:radial-gradient(circle,#f6b8a0,transparent 65%)}
+.au2{width:40vw;height:40vw;right:-10vw;top:16vh;background:radial-gradient(circle,#f2cf8e,transparent 65%);animation-delay:-6s}
+.au3{width:34vw;height:34vw;left:26vw;bottom:-16vh;background:radial-gradient(circle,#bcd8c2,transparent 65%);animation-delay:-11s}
+@keyframes aur{from{transform:translate(0,0) scale(1)}to{transform:translate(4vw,-3vh) scale(1.15)}}
+.hero-cloud{position:absolute;pointer-events:none;opacity:.85}
+.hc1{left:4%;top:16%}.hc2{right:6%;top:9%}.hc3{left:38%;bottom:8%}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.08fr .92fr auto;gap:clamp(18px,3vw,46px);align-items:center;max-width:1360px;margin:0 auto;width:100%}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--kai);font-size:15px;color:var(--cin-d);background:rgba(207,74,46,.1);
+  border:1.5px dashed var(--cin);padding:5px 14px;border-radius:999px;margin-bottom:18px}
+.hero-copy h1{font-family:var(--serif);font-weight:900;font-size:clamp(34px,4.6vw,62px);line-height:1.22;letter-spacing:2px}
+.hero-copy h1 em{font-style:normal;background:linear-gradient(100deg,var(--cin) 10%,var(--gold) 55%,var(--bam) 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-copy p{font-family:var(--kai);font-size:clamp(16px,1.4vw,19px);color:var(--ink2);margin:18px 0 24px;max-width:52ch}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.hero-badges span{font-family:var(--kai);font-size:13.5px;background:var(--card);border:1.5px solid rgba(64,52,44,.35);padding:5px 12px;border-radius:999px;color:var(--ink2)}
+.hero-art{position:relative}
+.hero-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 14px 22px rgba(64,52,44,.16))}
+.hero-quote{display:flex;flex-direction:row-reverse;gap:clamp(8px,1vw,16px);align-items:flex-start;justify-content:center}
+.hq-col{writing-mode:vertical-rl;font-family:var(--serif);font-weight:900;font-size:clamp(26px,2.6vw,40px);letter-spacing:6px;line-height:1;color:var(--ink)}
+.hq-col .qch{display:inline-block;opacity:0;animation:qin .7s cubic-bezier(.2,1.4,.4,1) forwards}
+.hq-col .qpu{font-size:.6em;color:var(--cin)}
+.hq-col:first-child{color:var(--cin-d)}
+@keyframes qin{from{opacity:0;transform:translateY(-16px) scale(.6);filter:blur(3px)}to{opacity:1;transform:none;filter:blur(0)}}
+.hq-seal{writing-mode:vertical-rl;align-self:flex-end;background:linear-gradient(150deg,#d95a35,#b03a22);color:var(--cream);font-family:var(--serif);font-weight:900;
+  font-size:15px;padding:10px 6px;border-radius:7px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);transform:rotate(3deg);letter-spacing:3px;opacity:0;animation:qin .7s 2.4s forwards}
+.hero-hint{position:relative;z-index:2;text-align:center;font-family:var(--kai);color:var(--ink2);margin-top:26px;animation:hint 2.2s ease-in-out infinite}
+@keyframes hint{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+/* ---------- ticker ---------- */
+.ticker{background:linear-gradient(90deg,var(--cin-d),var(--cin) 40%,#c25a3a);color:var(--cream);transform:rotate(-1.1deg) scale(1.02);
+  border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);overflow:hidden;position:relative;z-index:3;box-shadow:0 6px 18px rgba(64,52,44,.18)}
+.ticker-track{display:inline-flex;white-space:nowrap;font-family:var(--serif);font-weight:700;font-size:17px;letter-spacing:4px;padding:10px 0;animation:tick 30s linear infinite;will-change:transform}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{padding:0 18px}
+.ticker-track i{font-style:normal;color:var(--gold)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+/* ---------- sections ---------- */
+main{position:relative;z-index:2}
+section{padding:clamp(56px,7vw,96px) clamp(16px,4vw,56px);scroll-margin-top:calc(var(--navh) + 16px);max-width:1360px;margin:0 auto}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:clamp(24px,3vw,40px)}
+.sec-seal{display:inline-grid;place-items:center;width:52px;height:52px;flex-shrink:0;background:linear-gradient(150deg,#d95a35,#b03a22);color:var(--cream);
+  font-family:var(--serif);font-weight:900;font-size:28px;border-radius:11px;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);transform:rotate(-4deg)}
+.sec-head h2{font-family:var(--serif);font-weight:900;font-size:clamp(26px,3vw,38px);letter-spacing:2px;line-height:1.2}
+.sec-head p{font-family:var(--kai);color:var(--ink2);font-size:15.5px}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.9,.3,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+/* ---------- theater ---------- */
+.theater-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:22px;align-items:start}
+.stage-card{background:var(--card);border:2px solid var(--ink);border-radius:24px;box-shadow:0 8px 0 rgba(64,52,44,.9),0 22px 44px rgba(64,52,44,.16);overflow:hidden}
+.stage-frame{position:relative;aspect-ratio:960/600;background:#ffeacb;cursor:pointer;overflow:hidden}
+.stage-frame.pulse::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 60%,rgba(255,244,214,.55),transparent 65%);animation:pulseFade .6s ease-out forwards;pointer-events:none}
+@keyframes pulseFade{from{opacity:1}to{opacity:0}}
+#stageSvg{display:block;width:100%;height:100%}
+#fxCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stage-kicker{position:absolute;top:14px;left:14px;font-family:var(--kai);font-weight:700;font-size:15px;background:rgba(253,246,230,.92);
+  border:2px solid var(--ink);padding:6px 14px;border-radius:999px;box-shadow:0 3px 0 var(--ink);pointer-events:none}
+.stage-seal{position:absolute;top:14px;right:14px;writing-mode:vertical-rl;background:linear-gradient(150deg,#d95a35,#b03a22);color:var(--cream);
+  font-family:var(--serif);font-weight:900;font-size:15px;padding:10px 6px;border-radius:8px;border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);letter-spacing:3px;transform:rotate(3deg);pointer-events:none}
+.endcard{position:absolute;inset:0;display:grid;place-items:center;background:rgba(64,52,44,.38);backdrop-filter:blur(3px);
+  opacity:0;pointer-events:none;transition:opacity .5s;z-index:6}
+.endcard.show{opacity:1;pointer-events:auto}
+.end-inner{background:var(--card);border:2px solid var(--ink);border-radius:22px;box-shadow:0 8px 0 var(--ink);padding:30px 38px;text-align:center;max-width:82%;transform:scale(.8) rotate(-2deg);transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+.endcard.show .end-inner{transform:scale(1) rotate(0)}
+.end-seal{display:inline-grid;place-items:center;width:58px;height:58px;background:linear-gradient(150deg,#d95a35,#b03a22);color:var(--cream);
+  font-family:var(--serif);font-weight:900;font-size:19px;border-radius:12px;border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);transform:rotate(-6deg);margin-bottom:12px}
+.end-inner h3{font-family:var(--serif);font-weight:900;font-size:clamp(28px,3.4vw,44px);color:var(--cin-d);letter-spacing:4px}
+.end-inner p{font-family:var(--kai);color:var(--ink2);margin:8px 0 18px}
+.end-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.dock{padding:14px 16px 16px;border-top:2px solid rgba(64,52,44,.15);background:linear-gradient(180deg,var(--card),#f7ecd6)}
+.dock-row1{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctl{width:44px;height:44px;border-radius:12px;border:2px solid var(--ink);background:var(--cream);font-size:16px;box-shadow:0 3px 0 var(--ink);transition:.15s;color:var(--ink)}
+.ctl:hover{transform:translateY(-2px);background:#fff}
+.ctl:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.ctl-play{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#d95a35,#b03a22);color:var(--cream);font-size:19px}
+.ctl-play:hover{background:linear-gradient(135deg,#e06a42,#c0452a)}
+.ctl-play.hintpulse{animation:hintp 1.6s ease-in-out infinite}
+@keyframes hintp{0%,100%{box-shadow:0 3px 0 var(--ink),0 0 0 0 rgba(207,74,46,.5)}50%{box-shadow:0 3px 0 var(--ink),0 0 0 12px rgba(207,74,46,0)}}
+.dots{display:flex;gap:7px;margin-left:4px}
+.dot{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);background:var(--cream);font-family:var(--serif);font-weight:700;font-size:15px;color:var(--ink2);box-shadow:0 2px 0 var(--ink);transition:.2s}
+.dot:hover{transform:translateY(-2px);color:var(--cin)}
+.dot.cur{background:linear-gradient(135deg,#d95a35,#b03a22);color:var(--cream);transform:scale(1.12)}
+.dot.seen{border-color:var(--cin)}
+.prog{flex:1;min-width:90px;height:12px;border-radius:999px;border:2px solid rgba(64,52,44,.4);background:var(--paper2);overflow:hidden}
+.prog i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--cin),var(--gold));border-radius:999px;transition:width .2s linear}
+.timecode{font-family:var(--kai);font-size:14px;color:var(--ink2);white-space:nowrap}
+.dock-row2{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sel{position:relative;display:inline-flex;align-items:center;gap:6px;font-family:var(--kai);font-size:14.5px;color:var(--ink2)}
+.sel select{appearance:none;-webkit-appearance:none;border:2px solid var(--ink);border-radius:10px;background:var(--cream);padding:7px 30px 7px 12px;font-family:var(--kai);font-size:14.5px;color:var(--ink);box-shadow:0 2px 0 var(--ink);cursor:pointer}
+.sel::after{content:"▾";position:absolute;right:11px;pointer-events:none;color:var(--cin)}
+.chip-toggle{border:2px solid var(--ink);border-radius:999px;background:var(--cream);padding:7px 15px;font-family:var(--kai);font-size:14.5px;box-shadow:0 2px 0 var(--ink);transition:.15s;color:var(--ink)}
+.chip-toggle:hover{transform:translateY(-2px)}
+.chip-toggle:active{transform:translateY(2px);box-shadow:0 0 0 var(--ink)}
+.chip-toggle[aria-pressed="true"]{background:var(--teal);color:var(--cream)}
+.chip-toggle.gold{background:linear-gradient(135deg,#ecc06a,#d99b2e);color:var(--ink)}
+.kbd-hint{margin-left:auto;font-family:var(--kai);font-size:12.5px;color:var(--ink2);opacity:.8}
+/* panel */
+.panel{position:sticky;top:calc(var(--navh) + 18px);display:flex;flex-direction:column;gap:16px}
+.line-card{background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 rgba(64,52,44,.85);padding:20px 22px}
+.line-kicker{font-family:var(--kai);font-size:14px;color:var(--cin-d);letter-spacing:2px;margin-bottom:8px}
+.line-title{font-family:var(--serif);font-weight:900;font-size:clamp(36px,3.4vw,50px);line-height:1.35;letter-spacing:4px;display:flex;flex-wrap:wrap;align-items:baseline}
+.line-title .ch{display:inline-block;animation:brushIn .55s cubic-bezier(.2,1.4,.4,1) both;transition:color .2s,transform .2s;cursor:default}
+.line-title .ch:hover{color:var(--cin);transform:translateY(-4px)}
+.line-title ruby rt{font-family:var(--sans);font-weight:400;font-size:13px;color:var(--teal);letter-spacing:0}
+.line-title.zy-off rt{display:none}
+.line-title .pu{font-size:.62em;color:var(--cin);animation:brushIn .55s .5s both}
+@keyframes brushIn{from{opacity:0;transform:translateY(16px) scale(.6) rotate(7deg);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}
+.line-sub{font-family:var(--kai);font-size:15px;color:var(--ink2);margin-top:10px;border-top:1.5px dashed rgba(64,52,44,.3);padding-top:10px}
+.bubble-card{background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 rgba(64,52,44,.85);padding:18px 20px;position:relative}
+.bubble-card::before{content:"";position:absolute;top:-11px;left:44px;width:18px;height:18px;background:var(--card);border-left:2px solid var(--ink);border-top:2px solid var(--ink);transform:rotate(45deg)}
+.bubble-head{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.mini-ava{width:46px;height:46px;flex-shrink:0}
+.bubble-head b{font-family:var(--serif);font-size:17px;display:block;line-height:1.2}
+.bubble-head span{font-family:var(--kai);font-size:12.5px;color:var(--ink2)}
+.live-dot{margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--bam);box-shadow:0 0 0 0 rgba(95,143,87,.5);animation:live 2s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(95,143,87,.5)}70%{box-shadow:0 0 0 9px rgba(95,143,87,0)}100%{box-shadow:0 0 0 0 rgba(95,143,87,0)}}
+.bubble-text{font-family:var(--kai);font-size:16.5px;line-height:1.95;min-height:158px;color:var(--ink)}
+.caret{display:inline-block;width:3px;height:1.05em;background:var(--cin);vertical-align:-3px;margin-left:2px;animation:caret 1s steps(2) infinite}
+.bubble-card.done .caret{display:none}
+@keyframes caret{0%,49%{opacity:1}50%,100%{opacity:0}}
+.tip-card{display:flex;gap:12px;background:#eef2e0;border:2px dashed var(--bam);border-radius:18px;padding:15px 17px}
+.tip-ico{display:inline-grid;place-items:center;width:36px;height:36px;flex-shrink:0;background:var(--bam);color:var(--cream);border-radius:50%;font-size:17px;border:2px solid var(--ink)}
+.tip-card b{font-family:var(--serif);font-size:15.5px;color:#41663c}
+.tip-card p{font-family:var(--kai);font-size:14.5px;color:var(--ink2)}
+/* ---------- chapters ---------- */
+#chapters .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.ch-card{background:var(--card);border:2px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 rgba(64,52,44,.85);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.ch-card:hover{transform:translateY(-6px) rotate(-.5deg);box-shadow:0 12px 0 rgba(64,52,44,.85),0 22px 34px rgba(64,52,44,.14)}
+.ch-art{height:120px;display:grid;place-items:center;border-bottom:2px solid var(--ink)}
+.ch-art svg{width:110px;height:96px;transition:transform .3s}
+.ch-card:hover .ch-art svg{transform:scale(1.1) rotate(3deg)}
+.ca1{background:linear-gradient(140deg,#d8ead2,#f2ecc9)}
+.ca2{background:linear-gradient(140deg,#4a5578,#8a6f96)}
+.ca3{background:linear-gradient(140deg,#cde8e0,#eef2d5)}
+.ca4{background:linear-gradient(140deg,#ffcf8f,#e88a76)}
+.ch-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ch-num{font-family:var(--kai);font-size:13px;color:var(--cin-d);letter-spacing:2px}
+.ch-body h3{font-family:var(--serif);font-weight:900;font-size:27px;letter-spacing:3px}
+.ch-body p{font-family:var(--kai);font-size:14.5px;color:var(--ink2);flex:1}
+.ch-go{align-self:flex-start;margin-top:6px}
+/* ---------- scroll / rows ---------- */
+.scroll-wrap{display:grid;grid-template-columns:340px 1fr;gap:26px;align-items:start}
+.scroll-art{position:sticky;top:calc(var(--navh) + 18px)}
+.scroll-art svg{width:100%;height:auto;filter:drop-shadow(0 12px 20px rgba(64,52,44,.18))}
+.rows{display:flex;flex-direction:column;gap:12px}
+.rows-head,.row{display:grid;grid-template-columns:150px 1fr 1fr 56px;gap:14px;align-items:center}
+.rows-head{font-family:var(--kai);font-size:13.5px;color:var(--ink2);padding:0 18px;letter-spacing:2px}
+.row{width:100%;text-align:left;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:14px 18px;box-shadow:0 4px 0 rgba(64,52,44,.8);transition:.2s;font-family:var(--sans)}
+.row:hover{transform:translateX(6px);background:#fff8e8;border-color:var(--cin)}
+.row .r-orig{font-family:var(--serif);font-weight:900;font-size:21px;color:var(--cin-d);letter-spacing:2px}
+.row .r-vern{font-family:var(--kai);font-size:15px;color:var(--ink)}
+.row .r-life{font-family:var(--kai);font-size:13.5px;color:var(--ink2)}
+.row .r-play{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#d95a35,#b03a22);color:var(--cream);border:2px solid var(--ink);font-size:13px;box-shadow:0 2px 0 var(--ink)}
+.classic-note{margin-top:22px;font-family:var(--kai);font-size:15px;color:var(--ink2);background:rgba(63,127,122,.09);border-left:4px solid var(--teal);padding:12px 16px;border-radius:0 12px 12px 0}
+.classic-note b{color:var(--teal)}
+/* ---------- flip cards ---------- */
+#cards .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.fcard{perspective:1000px;height:250px;background:none;border:none;padding:0}
+.finner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.2,.4,1)}
+.fcard.flipped .finner{transform:rotateY(180deg)}
+.fface{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 rgba(64,52,44,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px}
+.ffront .fchar{font-family:var(--serif);font-weight:900;font-size:84px;line-height:1}
+.ffront .fzy{font-family:var(--sans);font-size:16px;color:var(--teal)}
+.ffront .fhint{font-family:var(--kai);font-size:12.5px;color:var(--ink2);margin-top:8px;opacity:.85}
+.fc1 .ffront{background:linear-gradient(150deg,#fbe3d4,#f6d0b8)}
+.fc2 .ffront{background:linear-gradient(150deg,#dde5f0,#c3d0e2)}
+.fc3 .ffront{background:linear-gradient(150deg,#d9ece5,#c2ddd2)}
+.fc4 .ffront{background:linear-gradient(150deg,#f2dbe2,#e4c2cf)}
+.fback{background:var(--card);transform:rotateY(180deg);text-align:center}
+.fback b{font-family:var(--serif);font-size:21px;color:var(--cin-d)}
+.fback p{font-family:var(--kai);font-size:14.5px;color:var(--ink2)}
+.fback .fex{font-family:var(--kai);font-size:13.5px;background:rgba(226,166,61,.16);border:1.5px dashed var(--gold);border-radius:10px;padding:7px 10px;margin-top:6px}
+/* ---------- footer ---------- */
+footer{position:relative;z-index:2;background:linear-gradient(160deg,#3b3028,#4a3a2c);color:#efe3cd;margin-top:40px;border-top:3px solid var(--ink);padding:52px clamp(16px,4vw,56px) 40px;text-align:center}
+footer .seal{width:56px;height:56px;font-size:30px;margin-bottom:16px}
+footer h3{font-family:var(--serif);font-weight:900;font-size:clamp(20px,2.4vw,28px);letter-spacing:5px;margin-bottom:8px}
+footer p{font-family:var(--kai);font-size:14.5px;color:#cdbfa8;max-width:64ch;margin:0 auto 20px}
+footer .btn-ghost{background:#efe3cd;color:var(--ink)}
+.foot-credit{margin-top:26px;font-family:var(--kai);font-size:12.5px;color:#a08e77;letter-spacing:1px}
+/* ---------- toast ---------- */
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);z-index:120;background:var(--card);border:2px solid var(--ink);
+  border-radius:999px;padding:11px 22px;font-family:var(--kai);font-size:15px;box-shadow:0 5px 0 var(--ink),0 16px 30px rgba(64,52,44,.25);
+  opacity:0;transition:.4s cubic-bezier(.2,1.2,.4,1);pointer-events:none;display:flex;align-items:center;gap:9px;max-width:88vw}
+#toast::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--cin);transform:rotate(45deg);flex-shrink:0}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+noscript .ns{position:fixed;inset:auto 0 0 0;background:var(--cin);color:#fff;text-align:center;padding:12px;font-family:var(--kai);z-index:200}
+/* ---------- responsive ---------- */
+@media (max-width:1120px){
+  .hero-inner{grid-template-columns:1fr 1fr;grid-template-areas:"copy art" "quote quote"}
+  .hero-copy{grid-area:copy}.hero-art{grid-area:art}
+  .hero-quote{grid-area:quote;margin-top:8px}
+  .theater-grid{grid-template-columns:1fr}
+  .panel{position:static}
+  .scroll-wrap{grid-template-columns:1fr}
+  .scroll-art{position:static;max-width:320px;margin:0 auto}
+}
+@media (max-width:860px){
+  .nav-links{display:none}
+  .rows-head{display:none}
+  .row{grid-template-columns:1fr 44px;grid-template-areas:"orig play" "vern play" "life play";row-gap:4px}
+  .row .r-orig{grid-area:orig}.row .r-vern{grid-area:vern}.row .r-life{grid-area:life}.row .r-play{grid-area:play}
+  .kbd-hint{display:none}
+}
+@media (max-width:640px){
+  .hero-inner{grid-template-columns:1fr;grid-template-areas:"copy" "art" "quote"}
+  .hero-quote{flex-direction:column;align-items:flex-start;gap:6px}
+  .hq-col{writing-mode:horizontal-tb;font-size:24px;letter-spacing:4px}
+  .hq-seal{writing-mode:horizontal-tb;align-self:flex-start;padding:6px 10px}
+  .hero-art{max-width:340px;margin:0 auto}
+  .brand-t small{display:none}
+  .music-pill{padding:7px 11px;font-size:13.5px}
+  #navPlay{padding:7px 12px;font-size:14px}
+  .bubble-text{min-height:0}
+  .dock-row1{gap:8px}
+  .timecode{width:100%;order:9}
+  .end-inner{padding:22px 20px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ticker-track{animation-duration:80s}
+  .aurora,.hero-hint{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<style id="stageCss">
+/* ===== shared SVG scene language (also embedded into exported SVG) ===== */
+.hill-far{fill:var(--hillFar,#e3cfa8);transition:fill 1s ease}
+.hill-near{fill:var(--hillNear,#cdb98d);transition:fill 1s ease}
+.ground{fill:var(--ground,#ead9ae);transition:fill 1s ease}
+.tree-c{fill:var(--tree,#b7a06b);transition:fill 1s ease}
+.tree-t{fill:#7a5a3a;transition:fill 1s ease}
+.grass{stroke:var(--grass,#a8925f);stroke-width:3;fill:none;stroke-linecap:round;transition:stroke 1s ease}
+.pagoda{fill:rgba(64,52,44,.28)}
+.sun{transform-box:fill-box;transform-origin:center;transition:opacity 1s ease,transform 1s ease}
+.sun-core{fill:var(--sun,#f2b544);transition:fill 1s ease}
+.sun-halo{fill:var(--sun,#f2b544);opacity:.45;transition:fill 1s ease}
+[data-scene="2"] .sun{opacity:0}
+[data-scene="4"] .sun{transform:scale(1.3)}
+.moon,.stars{opacity:0;transition:opacity 1.2s ease}
+[data-scene="2"] .moon,[data-scene="2"] .stars{opacity:1}
+.star{fill:#f6e7c6;animation:twinkle 2.6s ease-in-out infinite}
+.star:nth-child(2n){animation-delay:-.9s}.star:nth-child(3n){animation-delay:-1.7s}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+.cloud-shape{fill:#fffdf4;opacity:.92}
+.cloud-line{stroke:rgba(64,52,44,.18);stroke-width:2.5;fill:none;stroke-linecap:round}
+.cloud-drift{animation:cloudDrift 85s linear infinite}
+.cd2{animation-duration:110s;animation-delay:-46s}
+.cd3{animation-duration:130s;animation-delay:-84s}
+@keyframes cloudDrift{from{transform:translateX(-260px)}to{transform:translateX(1700px)}}
+.prop{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;pointer-events:none}
+[data-scene="0"] .p0,[data-scene="1"] .p1,[data-scene="2"] .p2,[data-scene="3"] .p3,[data-scene="4"] .p4{opacity:1;transform:none}
+.floaty{animation:floaty 4.2s ease-in-out infinite}
+.floaty2{animation:floaty 5.4s ease-in-out infinite;animation-delay:-2s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.tok-bg{fill:#fdf6e6;stroke:#40342c;stroke-width:2.5}
+.tok-t{font-family:"Noto Serif TC","PMingLiU",serif;font-weight:900;fill:#cf4a2e}
+.scroll-paper{fill:#fdf6e6;stroke:#40342c;stroke-width:3}
+.scroll-rod{fill:#b98a4e;stroke:#40342c;stroke-width:3}
+.scroll-line{stroke:rgba(64,52,44,.4);stroke-width:3;stroke-linecap:round}
+.bird-in{animation:birdHop 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center bottom}
+@keyframes birdHop{0%,100%{transform:translateY(0)}12%{transform:translateY(-9px)}24%{transform:translateY(0)}}
+.bird-body{fill:#4f8f8c;stroke:#40342c;stroke-width:2.5}
+.bird-belly{fill:#cfe6df}
+.bird-beak{fill:#e2a63d;stroke:#40342c;stroke-width:2}
+.bird-eye{fill:#40342c}
+.bird-leg{stroke:#40342c;stroke-width:2.5;stroke-linecap:round}
+.sprout-l{fill:#5f8f57;stroke:#40342c;stroke-width:2.5}
+.sprout-s{stroke:#4d7a47;stroke-width:3.5;fill:none;stroke-linecap:round}
+.heart{fill:#e77e8f;stroke:#40342c;stroke-width:2;animation:heartRise 2.8s ease-in-out infinite;transform-box:fill-box}
+.h2{animation-delay:-1.4s}
+@keyframes heartRise{0%{opacity:0;transform:translateY(8px) scale(.6)}25%{opacity:1}100%{opacity:0;transform:translateY(-34px) scale(1.1)}}
+.desk-top{fill:#b98a4e;stroke:#40342c;stroke-width:3}
+.desk-leg{fill:#9a6f3c;stroke:#40342c;stroke-width:3}
+.book{fill:#fdf6e6;stroke:#40342c;stroke-width:2.5}
+.book-line{stroke:#cf4a2e;stroke-width:2.5;stroke-linecap:round}
+.candle{fill:#f6ecd9;stroke:#40342c;stroke-width:2.5}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.25s ease-in-out infinite}
+.flame-o{fill:#e2a63d}.flame-i{fill:#f6d08a}
+.flame-glow{fill:#f2c14e;opacity:.5;animation:glowP 1.25s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.1,.92) rotate(2.5deg)}}
+@keyframes glowP{0%,100%{opacity:.35}50%{opacity:.65}}
+.thought{fill:#fffdf4;stroke:#40342c;stroke-width:2.5}
+.thought-t{font-family:"Noto Serif TC","PMingLiU",serif;font-weight:900;fill:#3f5d80}
+.bunny-in{transform-box:fill-box;transform-origin:center bottom;animation:bunnyBob 3s ease-in-out infinite}
+@keyframes bunnyBob{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+.bunny-body{fill:#fdf2e0;stroke:#40342c;stroke-width:2.5}
+.bunny-ear{fill:#fdf2e0;stroke:#40342c;stroke-width:2.5;transform-box:fill-box;transform-origin:50% 100%;animation:earTw 3.4s ease-in-out infinite}
+.be2{animation-delay:-1.6s}
+@keyframes earTw{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-9deg)}94%{transform:rotate(5deg)}}
+.bunny-inner{fill:#f0a08c}
+.bunny-eye{fill:#40342c}
+.bunny-blush{fill:#f5a08c;opacity:.8}
+.ripple{stroke:#3f7f7a;stroke-width:3.5;fill:none;stroke-linecap:round;opacity:0;transform-box:fill-box;transform-origin:0% 50%;animation:rip 2.4s ease-out infinite}
+.rp2{animation-delay:.8s}.rp3{animation-delay:1.6s}
+@keyframes rip{0%{opacity:0;transform:scale(.55)}25%{opacity:.9}100%{opacity:0;transform:scale(1.3)}}
+.lant-in{transform-box:fill-box;transform-origin:50% 0%;animation:sway 4.4s ease-in-out infinite}
+.li2{animation-delay:-2.2s}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.lant-str{stroke:#40342c;stroke-width:2.5}
+.lant-body{fill:#d95a35;stroke:#40342c;stroke-width:2.5}
+.lant-band{fill:#e2a63d;stroke:#40342c;stroke-width:2}
+.lant-glow{fill:#ffbf69;opacity:.55;animation:glowP 2.2s ease-in-out infinite}
+.lant-tas{stroke:#e2a63d;stroke-width:3;stroke-linecap:round}
+.banner-pole{stroke:#7a5a3a;stroke-width:5;stroke-linecap:round}
+.banner-cloth{fill:#fdf6e6;stroke:#cf4a2e;stroke-width:3}
+.banner-t{font-family:"Noto Serif TC","PMingLiU",serif;font-weight:900;fill:#cf4a2e}
+/* ===== scholar character ===== */
+.a-shadow{fill:#40342c;opacity:.14}
+.a-bob{animation:bob 3.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.a-figure{transform-box:fill-box;transform-origin:50% 100%;transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
+.a-robe{fill:var(--robe,#3f5d80);stroke:#40342c;stroke-width:3;stroke-linejoin:round;transition:fill .9s ease}
+.a-hem{fill:#f6ecd9;stroke:#40342c;stroke-width:3;stroke-linejoin:round}
+.a-sleeve{fill:var(--robeD,#33506f);stroke:#40342c;stroke-width:3;stroke-linejoin:round;transition:fill .9s ease}
+.a-hand{fill:#ffe4c8;stroke:#40342c;stroke-width:3}
+.a-sash{fill:#e2a63d;stroke:#40342c;stroke-width:3}
+.a-knot{fill:#c8892e;stroke:#40342c;stroke-width:2.5}
+.a-tail{fill:#e2a63d;stroke:#40342c;stroke-width:2.5;stroke-linejoin:round}
+.a-collar{fill:#f6ecd9;stroke:#40342c;stroke-width:3;stroke-linejoin:round}
+.a-face{fill:#ffe4c8;stroke:#40342c;stroke-width:3}
+.a-hair{fill:#4a3a33}
+.a-bun{fill:#4a3a33;stroke:#40342c;stroke-width:3}
+.a-ribbon{fill:var(--ribbon,#cf4a2e);stroke:#40342c;stroke-width:2.5;stroke-linejoin:round;transition:fill .9s ease}
+.a-eyes{transform-box:fill-box;transform-origin:center;transition:transform .09s ease}
+.a-eyes.blink{transform:scaleY(.12)}
+.a-eye{fill:#40342c}
+.a-eye-hl{fill:#fff}
+.a-blush{fill:#f5a08c;opacity:.75}
+.a-mouth-smile{stroke:#40342c;stroke-width:3.5;fill:none;stroke-linecap:round}
+.a-mouth-talk{fill:#9c4a3a;stroke:#40342c;stroke-width:2.5;display:none;transform-box:fill-box;transform-origin:center}
+.a-mouth-open{fill:#9c4a3a;stroke:#40342c;stroke-width:2.5;display:none}
+.a-eyes-happy{display:none;stroke:#40342c;stroke-width:4;fill:none;stroke-linecap:round}
+.a-arm-l,.a-arm-r{transform-box:fill-box;transition:transform .7s cubic-bezier(.34,1.56,.64,1)}
+.a-arm-l{transform-origin:100% 0%}
+.a-arm-r{transform-origin:0% 0%}
+[data-pose="wave"] .a-arm-r{animation:waveArm 1.8s ease-in-out infinite}
+@keyframes waveArm{0%,100%{transform:rotate(-102deg)}50%{transform:rotate(-134deg)}}
+[data-pose="bow"] .a-figure{transform:rotate(14deg)}
+[data-pose="bow"] .a-arm-l{transform:rotate(-64deg)}
+[data-pose="bow"] .a-arm-r{transform:rotate(64deg)}
+[data-pose="sit"] .a-bob{animation-duration:5.2s}
+[data-pose="talk"] .a-mouth-smile{display:none}
+[data-pose="talk"] .a-mouth-talk{display:block;animation:talkMouth .42s ease-in-out infinite}
+[data-pose="talk"] .a-arm-r{animation:gesture 2.2s ease-in-out infinite}
+@keyframes talkMouth{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.35)}}
+@keyframes gesture{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-34deg)}}
+[data-pose="cheer"] .a-arm-l{transform:rotate(120deg)}
+[data-pose="cheer"] .a-arm-r{transform:rotate(-120deg)}
+[data-pose="cheer"] .a-eyes{display:none}
+[data-pose="cheer"] .a-eyes-happy{display:block}
+[data-pose="cheer"] .a-mouth-smile{display:none}
+[data-pose="cheer"] .a-mouth-open{display:block}
+[data-pose="cheer"] .a-bob{animation:hop 1.15s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}42%{transform:translateY(-15px)}60%{transform:translateY(-12px)}}
+.friend-b .a-bob{animation-delay:-.5s}
+.boing .a-figure{animation:boing .55s cubic-bezier(.3,1.6,.4,1)}
+@keyframes boing{0%{transform:scale(1,1)}35%{transform:scale(1.08,.9)}70%{transform:scale(.95,1.06)}100%{transform:scale(1,1)}}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<noscript><div class="ns">這個小劇場需要開啟 JavaScript 才能開演喔！</div></noscript>
+
+<nav id="topnav">
+  <a class="brand" href="#hero" aria-label="回到卷首">
+    <span class="seal">禮</span>
+    <span class="brand-t">曲禮小劇場<small>禮記・曲禮上</small></span>
+  </a>
+  <div class="nav-links">
+    <a href="#theater" data-spy="theater">小劇場</a>
+    <a href="#chapters" data-spy="chapters">四幕章句</a>
+    <a href="#scroll" data-spy="scroll">原文白話</a>
+    <a href="#cards" data-spy="cards">字字珠璣</a>
+  </div>
+  <div class="nav-acts">
+    <button id="musicBtn" class="music-pill" aria-pressed="true" aria-label="切換配樂">
+      <span class="m-ico">♫</span><span id="musicLabel">配樂・開</span>
+    </button>
+    <button id="navPlay" class="btn btn-primary btn-sm">▶ 開演</button>
+  </div>
+</nav>
+
+<header id="hero">
+  <div class="aurora au1"></div><div class="aurora au2"></div><div class="aurora au3"></div>
+  <div class="hero-cloud hc1" data-plx="0.12"><svg width="150" height="70" viewBox="0 0 150 70"><g class="cloud-shape"><circle cx="40" cy="42" r="22"/><circle cx="72" cy="32" r="27"/><circle cx="106" cy="44" r="19"/><rect x="24" y="42" width="100" height="22" rx="11"/></g><path class="cloud-line" d="M30 52 q10 -8 20 0"/></svg></div>
+  <div class="hero-cloud hc2" data-plx="0.2"><svg width="190" height="86" viewBox="0 0 150 70"><g class="cloud-shape"><circle cx="40" cy="42" r="22"/><circle cx="72" cy="32" r="27"/><circle cx="106" cy="44" r="19"/><rect x="24" y="42" width="100" height="22" rx="11"/></g><path class="cloud-line" d="M84 50 q10 -8 20 0"/></svg></div>
+  <div class="hero-cloud hc3" data-plx="0.07"><svg width="120" height="56" viewBox="0 0 150 70"><g class="cloud-shape"><circle cx="40" cy="42" r="22"/><circle cx="72" cy="32" r="27"/><circle cx="106" cy="44" r="19"/><rect x="24" y="42" width="100" height="22" rx="11"/></g></svg></div>
+
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="hero-kicker">✿ 《禮記・曲禮上》開篇第一句</span>
+      <h1>兩千年前的<br><em>溫柔提醒</em></h1>
+      <p>跟著小書童「阿禮」，用五幕可愛的古風小動畫，讀懂禮的第一課——心裡有敬、樣子端莊、說話安定，大家就都安心啦。</p>
+      <div class="hero-cta">
+        <button id="heroPlay" class="btn btn-primary">▶ 開演小劇場</button>
+        <a href="#scroll" class="btn btn-ghost">先讀白話 ↓</a>
+      </div>
+      <div class="hero-badges">
+        <span>✿ 五幕故事動畫</span><span>♫ 古箏生成配樂</span><span>✎ 白話＋注音</span><span>⬇ 每幕可收藏 SVG</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg id="heroSvg" viewBox="0 0 520 560" role="img" aria-label="小書童阿禮站在祥雲上揮手">
+        <g class="floaty2">
+          <g transform="translate(60,180) rotate(-8)">
+            <rect class="scroll-rod" x="-8" y="-6" width="14" height="86" rx="7"/>
+            <rect class="scroll-paper" x="6" y="0" width="88" height="74" rx="6"/>
+            <rect class="scroll-rod" x="94" y="-6" width="14" height="86" rx="7"/>
+            <path class="scroll-line" d="M22 18 h56 M22 34 h56 M22 50 h38"/>
+          </g>
+        </g>
+        <g transform="translate(0,470)">
+          <g class="cloud-shape"><circle cx="130" cy="34" r="34"/><circle cx="210" cy="18" r="44"/><circle cx="300" cy="26" r="40"/><circle cx="380" cy="40" r="30"/><rect x="96" y="34" width="314" height="36" rx="18"/></g>
+          <path class="cloud-line" d="M140 52 q14 -10 28 0 M300 56 q14 -10 28 0"/>
+        </g>
+        <g id="heroCharSlot" data-pose="wave" transform="translate(255,486) scale(1.12)"></g>
+        <g transform="translate(420,430)">
+          <g class="bird-in">
+            <path class="bird-leg" d="M-4 16 v8 M6 16 v8"/>
+            <ellipse class="bird-body" cx="0" cy="0" rx="17" ry="15"/>
+            <ellipse class="bird-belly" cx="-2" cy="5" rx="10" ry="8"/>
+            <circle class="bird-body" cx="12" cy="-12" r="10"/>
+            <path class="bird-beak" d="M21 -13 l9 3 -9 4 z"/>
+            <circle class="bird-eye" cx="14" cy="-14" r="2"/>
+            <path class="bird-body" d="M-14 -4 q-10 -2 -12 6 q8 4 14 -1 z"/>
+          </g>
+        </g>
+        <g class="floaty"><path class="heart" d="M448 236 c0 -6 9 -6 9 0 c0 -6 9 -6 9 0 c0 7 -9 10 -9 13 c0 -3 -9 -6 -9 -13 z"/></g>
+        <g class="floaty2"><path d="M84 120 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4 z" fill="#e2a63d" stroke="#40342c" stroke-width="2"/></g>
+        <path d="M452 130 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" fill="#f0a08c" stroke="#40342c" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="hero-quote" id="heroQuote" aria-label="曲禮曰：毋不敬，儼若思，安定辭。安民哉！"></div>
+  </div>
+  <div class="hero-hint">往下捲，故事就要開演囉 ⌄</div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<main>
+<!-- ================= THEATER ================= -->
+<section id="theater">
+  <div class="sec-head rv"><span class="sec-seal">演</span><div><h2>曲禮小劇場</h2><p>五幕連播・點圓點跳幕・點舞台跟阿禮玩</p></div></div>
+  <div class="theater-grid">
+    <div class="stage-card rv">
+      <div class="stage-frame" id="stageFrame">
+        <svg id="stageSvg" data-scene="0" viewBox="0 0 960 600" role="img" aria-label="曲禮故事舞台動畫">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop id="skyS1" offset="0" stop-color="#ffd9b0"/>
+              <stop id="skyS2" offset="0.55" stop-color="#ffeacb"/>
+              <stop id="skyS3" offset="1" stop-color="#fdf3dd"/>
+            </linearGradient>
+            <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="9"/></filter>
+            <filter id="tinyGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
+          </defs>
+          <rect width="960" height="600" fill="url(#skyG)"/>
+          <g class="stars">
+            <circle class="star" cx="120" cy="80" r="3"/><circle class="star" cx="240" cy="150" r="2.2"/><circle class="star" cx="360" cy="60" r="2.6"/>
+            <circle class="star" cx="520" cy="110" r="2.2"/><circle class="star" cx="640" cy="70" r="3"/><circle class="star" cx="700" cy="180" r="2"/>
+            <circle class="star" cx="90" cy="210" r="2"/><circle class="star" cx="450" cy="170" r="2.4"/><circle class="star" cx="880" cy="200" r="2.4"/>
+            <path class="star" d="M300 110 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+            <path class="star" d="M760 90 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+          </g>
+          <g class="sun"><circle class="sun-halo" cx="795" cy="118" r="64" filter="url(#softGlow)"/><circle class="sun-core" cx="795" cy="118" r="44"/></g>
+          <g class="moon"><path d="M812 74 A 42 42 0 1 0 812 150 A 40 40 0 1 1 812 74 Z" fill="#f6e7c6"/><circle cx="776" cy="100" r="5" fill="rgba(64,52,44,.12)"/><circle cx="788" cy="126" r="4" fill="rgba(64,52,44,.12)"/></g>
+          <g transform="translate(0,96) scale(1.15)"><g class="cloud-drift"><g class="cloud-shape"><circle cx="40" cy="42" r="22"/><circle cx="72" cy="32" r="27"/><circle cx="106" cy="44" r="19"/><rect x="24" y="42" width="100" height="22" rx="11"/></g><path class="cloud-line" d="M30 52 q10 -8 20 0"/></g></g>
+          <g transform="translate(0,180) scale(.8)"><g class="cloud-drift cd2"><g class="cloud-shape"><circle cx="40" cy="42" r="22"/><circle cx="72" cy="32" r="27"/><circle cx="106" cy="44" r="19"/><rect x="24" y="42" width="100" height="22" rx="11"/></g><path class="cloud-line" d="M84 50 q10 -8 20 0"/></g></g>
+          <g transform="translate(0,58) scale(.6)"><g class="cloud-drift cd3"><g class="cloud-shape"><circle cx="40" cy="42" r="22"/><circle cx="72" cy="32" r="27"/><circle cx="106" cy="44" r="19"/><rect x="24" y="42" width="100" height="22" rx="11"/></g></g></g>
+          <path class="hill-far" d="M0 345 Q 150 255 320 330 Q 470 390 620 320 Q 790 250 960 335 L 960 600 L 0 600 Z"/>
+          <g class="pagoda" transform="translate(150,258)">
+            <path d="M-34 26 L34 26 L20 12 L-20 12 Z"/><rect x="-14" y="26" width="28" height="14"/>
+            <path d="M-28 40 L28 40 L16 28 L-16 28 Z" transform="translate(0,14)"/><rect x="-11" y="54" width="22" height="14"/>
+            <path d="M-22 68 L22 68 L12 58 L-12 58 Z" transform="translate(0,12)"/><rect x="-9" y="80" width="18" height="16"/><rect x="-2" y="-2" width="4" height="14"/>
+          </g>
+          <path class="hill-near" d="M0 425 Q 200 355 420 418 Q 660 480 960 408 L 960 600 L 0 600 Z"/>
+          <g transform="translate(120,400)"><rect class="tree-t" x="-4" y="0" width="8" height="26" rx="3"/><circle class="tree-c" cx="0" cy="-12" r="24"/></g>
+          <g transform="translate(840,392)"><rect class="tree-t" x="-4" y="0" width="8" height="24" rx="3"/><circle class="tree-c" cx="0" cy="-11" r="20"/></g>
+          <path class="ground" d="M0 505 Q 480 472 960 505 L 960 600 L 0 600 Z"/>
+          <!-- 序幕 props -->
+          <g class="prop p0">
+            <g transform="translate(640,270)"><g class="floaty">
+              <rect class="scroll-rod" x="-10" y="-8" width="16" height="100" rx="8"/>
+              <rect class="scroll-paper" x="6" y="0" width="104" height="84" rx="7"/>
+              <rect class="scroll-rod" x="110" y="-8" width="16" height="100" rx="8"/>
+              <path class="scroll-line" d="M24 22 h68 M24 42 h68 M24 62 h46"/>
+            </g></g>
+            <g transform="translate(600,180)"><g class="floaty2"><rect class="tok-bg" x="-24" y="-24" width="48" height="48" rx="12"/><text class="tok-t" x="0" y="11" text-anchor="middle" font-size="30">禮</text></g></g>
+          </g>
+          <!-- main character -->
+          <g id="charSlot" data-pose="wave" transform="translate(430,508) scale(1.02)"></g>
+          <!-- 第一幕 props -->
+          <g class="prop p1">
+            <g transform="translate(655,489)"><g class="bird-in">
+              <path class="bird-leg" d="M-4 16 v9 M6 16 v9"/>
+              <ellipse class="bird-body" cx="0" cy="0" rx="17" ry="15"/>
+              <ellipse class="bird-belly" cx="-2" cy="5" rx="10" ry="8"/>
+              <circle class="bird-body" cx="-12" cy="-12" r="10"/>
+              <path class="bird-beak" d="M-21 -13 l-9 3 9 4 z"/>
+              <circle class="bird-eye" cx="-14" cy="-14" r="2"/>
+              <path class="bird-body" d="M14 -4 q10 -2 12 6 q-8 4 -14 -1 z"/>
+            </g></g>
+            <g transform="translate(725,498)">
+              <path class="sprout-s" d="M0 0 v-20"/>
+              <path class="sprout-l" d="M0 -18 q-16 -4 -18 -18 q16 0 18 18 z"/>
+              <path class="sprout-l" d="M0 -18 q16 -4 18 -18 q-16 0 -18 18 z"/>
+            </g>
+            <path class="heart" d="M620 430 c0 -7 10 -7 10 0 c0 -7 10 -7 10 0 c0 8 -10 11 -10 15 c0 -4 -10 -7 -10 -15 z"/>
+            <path class="heart h2" d="M690 408 c0 -6 9 -6 9 0 c0 -6 9 -6 9 0 c0 7 -9 10 -9 13 c0 -3 -9 -6 -9 -13 z"/>
+            <g transform="translate(620,235)"><g class="floaty"><rect class="tok-bg" x="-24" y="-24" width="48" height="48" rx="12"/><text class="tok-t" x="0" y="11" text-anchor="middle" font-size="30">敬</text></g></g>
+          </g>
+          <!-- 第二幕 props（書桌在角色之後繪製，遮住下襬＝坐姿） -->
+          <g class="prop p2">
+            <g transform="translate(560,190)"><g class="floaty2">
+              <circle class="thought" cx="0" cy="0" r="34"/>
+              <circle class="thought" cx="-34" cy="34" r="7"/>
+              <circle class="thought" cx="-46" cy="50" r="4"/>
+              <text class="thought-t" x="0" y="12" text-anchor="middle" font-size="34">思</text>
+            </g></g>
+            <rect class="desk-leg" x="368" y="490" width="14" height="42" rx="4"/>
+            <rect class="desk-leg" x="548" y="490" width="14" height="42" rx="4"/>
+            <rect class="desk-top" x="348" y="470" width="234" height="22" rx="9"/>
+            <rect class="book" x="372" y="452" width="74" height="16" rx="4"/>
+            <path class="book-line" d="M384 460 h48"/>
+            <g transform="translate(540,470)">
+              <circle class="flame-glow" cx="0" cy="-46" r="17" filter="url(#tinyGlow)"/>
+              <rect class="candle" x="-7" y="-36" width="14" height="36" rx="4"/>
+              <g class="flame"><path class="flame-o" d="M0 -60 C 8 -50 8 -42 0 -38 C -8 -42 -8 -50 0 -60 Z"/><path class="flame-i" d="M0 -54 C 4 -49 4 -44 0 -42 C -4 -44 -4 -49 0 -54 Z"/></g>
+            </g>
+          </g>
+          <!-- 第三幕 props -->
+          <g class="prop p3">
+            <g transform="translate(680,494)"><g class="bunny-in">
+              <g class="bunny-ear"><ellipse class="bunny-body" cx="-10" cy="-44" rx="7" ry="20"/><ellipse class="bunny-inner" cx="-10" cy="-42" rx="3" ry="13"/></g>
+              <g class="bunny-ear be2"><ellipse class="bunny-body" cx="10" cy="-46" rx="7" ry="21"/><ellipse class="bunny-inner" cx="10" cy="-44" rx="3" ry="14"/></g>
+              <ellipse class="bunny-body" cx="0" cy="0" rx="24" ry="21"/>
+              <circle class="bunny-eye" cx="-8" cy="-6" r="2.6"/><circle class="bunny-eye" cx="8" cy="-6" r="2.6"/>
+              <path class="bunny-eye" d="M-3 2 q3 3 6 0" fill="none" stroke="#40342c" stroke-width="2" stroke-linecap="round"/>
+              <ellipse class="bunny-blush" cx="-15" cy="1" rx="4.5" ry="3"/><ellipse class="bunny-blush" cx="15" cy="1" rx="4.5" ry="3"/>
+            </g></g>
+            <path class="ripple" d="M512 316 q 18 14 0 30"/>
+            <path class="ripple rp2" d="M540 306 q 26 22 0 48"/>
+            <path class="ripple rp3" d="M570 296 q 34 32 0 66"/>
+            <g transform="translate(610,225)"><g class="floaty"><rect class="tok-bg" x="-24" y="-24" width="48" height="48" rx="12"/><text class="tok-t" x="0" y="11" text-anchor="middle" font-size="26">♪</text></g></g>
+          </g>
+          <!-- 第四幕 props -->
+          <g class="prop p4">
+            <g transform="translate(140,60)"><g class="lant-in">
+              <path class="lant-str" d="M0 0 v34"/>
+              <circle class="lant-glow" cx="0" cy="66" r="34" filter="url(#softGlow)"/>
+              <rect class="lant-band" x="-12" y="32" width="24" height="8" rx="4"/>
+              <ellipse class="lant-body" cx="0" cy="66" rx="26" ry="28"/>
+              <path class="lant-str" d="M-12 46 q-6 20 0 40 M12 46 q6 20 0 40" fill="none"/>
+              <rect class="lant-band" x="-12" y="90" width="24" height="8" rx="4"/>
+              <path class="lant-tas" d="M0 98 v16"/>
+            </g></g>
+            <g transform="translate(852,86)"><g class="lant-in li2">
+              <path class="lant-str" d="M0 0 v26"/>
+              <circle class="lant-glow" cx="0" cy="54" r="28" filter="url(#softGlow)"/>
+              <rect class="lant-band" x="-10" y="24" width="20" height="7" rx="3.5"/>
+              <ellipse class="lant-body" cx="0" cy="54" rx="21" ry="23"/>
+              <rect class="lant-band" x="-10" y="74" width="20" height="7" rx="3.5"/>
+              <path class="lant-tas" d="M0 81 v13"/>
+            </g></g>
+            <g transform="translate(95,330)">
+              <path class="banner-pole" d="M0 -130 v210"/>
+              <rect class="banner-cloth" x="-34" y="-118" width="68" height="150" rx="8"/>
+              <text class="banner-t" x="0" y="-58" text-anchor="middle" font-size="44">安</text>
+              <text class="banner-t" x="0" y="-4" text-anchor="middle" font-size="44">民</text>
+            </g>
+            <g class="friend friend-a" data-pose="cheer" transform="translate(648,506) scale(.5)" style="--robe:#5f8f57;--robeD:#4d7a47;--ribbon:#e2a63d"></g>
+            <g class="friend friend-b" data-pose="cheer" transform="translate(736,510) scale(.44)" style="--robe:#a34d68;--robeD:#8c3f58;--ribbon:#e2a63d"></g>
+          </g>
+          <path class="grass" d="M60 540 q4 -14 0 -22 M70 540 q8 -10 16 -14 M240 552 q4 -14 0 -22 M250 552 q8 -10 16 -14 M760 548 q4 -14 0 -22 M770 548 q8 -10 16 -14 M900 538 q4 -14 0 -22"/>
+        </svg>
+        <canvas id="fxCanvas" aria-hidden="true"></canvas>
+        <div class="stage-kicker" id="stageKicker">序幕・開卷</div>
+        <div class="stage-seal">曲禮</div>
+        <div class="endcard" id="endcard">
+          <div class="end-inner">
+            <span class="end-seal">劇終</span>
+            <h3>安民哉！</h3>
+            <p>敬於心・儼於形・安於言——謝謝你看完了這五幕 ♡</p>
+            <div class="end-btns">
+              <button id="endReplay" class="btn btn-primary btn-sm">↻ 再看一次</button>
+              <button id="endDl" class="btn btn-ghost btn-sm">⬇ 收藏此幕</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="dock">
+        <div class="dock-row1">
+          <button id="prevBtn" class="ctl" aria-label="上一幕" title="上一幕">⏮</button>
+          <button id="playBtn" class="ctl ctl-play hintpulse" aria-label="播放" title="播放／暫停">▶</button>
+          <button id="nextBtn" class="ctl" aria-label="下一幕" title="下一幕">⏭</button>
+          <div class="dots" id="dots" role="tablist" aria-label="選擇幕次"></div>
+          <div class="prog" aria-hidden="true"><i id="progFill"></i></div>
+          <span class="timecode" id="timecode">第 1 / 5 幕</span>
+        </div>
+        <div class="dock-row2">
+          <label class="sel">速度
+            <select id="speedSel" aria-label="播放速度">
+              <option value="0.75">慢 0.75×</option>
+              <option value="1" selected>適中 1×</option>
+              <option value="1.5">快 1.5×</option>
+            </select>
+          </label>
+          <button id="zyBtn" class="chip-toggle" aria-pressed="false">注音 關</button>
+          <button id="replayBtn" class="chip-toggle">↻ 重播</button>
+          <button id="dlBtn" class="chip-toggle gold">⬇ 收藏此幕 SVG</button>
+          <span class="kbd-hint">⌨ ← → 跳幕・空白鍵播放・M 配樂</span>
+        </div>
+      </div>
+    </div>
+    <aside class="panel">
+      <div class="line-card rv" style="--d:.1s">
+        <div class="line-kicker" id="lineKicker">序幕・開卷</div>
+        <div class="line-title zy-off" id="lineTitle"></div>
+        <div class="line-sub" id="lineSub"></div>
+      </div>
+      <div class="bubble-card rv" id="bubbleCard" style="--d:.2s">
+        <div class="bubble-head">
+          <svg class="mini-ava scholar" viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="a-face" cx="22" cy="25" r="16"/>
+            <path class="a-hair" d="M6 24 A16 16 0 0 1 38 24 L38 25 Q30 19 22 25 Q14 19 6 25 Z"/>
+            <circle class="a-bun" cx="22" cy="7" r="5.5"/>
+            <rect class="a-ribbon" x="18" y="10" width="8" height="3" rx="1.5"/>
+            <g class="a-eyes"><circle class="a-eye" cx="16" cy="27" r="2.2"/><circle class="a-eye" cx="28" cy="27" r="2.2"/></g>
+            <ellipse class="a-blush" cx="11.5" cy="31" rx="2.6" ry="1.7"/><ellipse class="a-blush" cx="32.5" cy="31" rx="2.6" ry="1.7"/>
+            <path class="a-mouth-smile" d="M19 33 q3 3 6 0" stroke-width="2"/>
+          </svg>
+          <div><b>阿禮</b><span>小書童・白話解說</span></div>
+          <span class="live-dot" aria-hidden="true"></span>
+        </div>
+        <p class="bubble-text"><span id="typeText"></span><span class="caret" aria-hidden="true"></span></p>
+      </div>
+      <div class="tip-card rv" style="--d:.3s">
+        <span class="tip-ico">✿</span>
+        <div><b>今日小實踐</b><p id="tipText"></p></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= CHAPTERS ================= -->
+<section id="chapters">
+  <div class="sec-head rv"><span class="sec-seal">句</span><div><h2>四幕章句</h2><p>四句話，四個溫柔練習——點卡片直接進那一幕。</p></div></div>
+  <div class="grid">
+    <article class="ch-card rv" style="--d:.05s">
+      <div class="ch-art ca1"><svg viewBox="0 0 110 96" aria-hidden="true">
+        <g transform="translate(44,58)"><ellipse class="bird-body" cx="0" cy="0" rx="17" ry="15"/><ellipse class="bird-belly" cx="-2" cy="5" rx="10" ry="8"/><circle class="bird-body" cx="12" cy="-12" r="10"/><path class="bird-beak" d="M21 -13 l9 3 -9 4 z"/><circle class="bird-eye" cx="14" cy="-14" r="2"/><path class="bird-leg" d="M-4 16 v8 M6 16 v8"/></g>
+        <path class="heart" d="M70 22 c0 -7 10 -7 10 0 c0 -7 10 -7 10 0 c0 8 -10 11 -10 15 c0 -4 -10 -7 -10 -15 z"/>
+        <g transform="translate(18,80)"><path class="sprout-s" d="M0 0 v-14"/><path class="sprout-l" d="M0 -12 q-12 -3 -13 -13 q12 0 13 13 z"/><path class="sprout-l" d="M0 -12 q12 -3 13 -13 q-12 0 -13 13 z"/></g>
+      </svg></div>
+      <div class="ch-body"><span class="ch-num">第一幕・敬於心</span><h3>毋不敬</h3><p>不要有不恭敬的心，對人對事對萬物，都溫柔認真。</p><button class="btn btn-ghost btn-sm ch-go" data-scene="1">▶ 進這一幕</button></div>
+    </article>
+    <article class="ch-card rv" style="--d:.12s">
+      <div class="ch-art ca2"><svg viewBox="0 0 110 96" aria-hidden="true">
+        <circle class="flame-glow" cx="55" cy="38" r="20" filter="url(#tinyGlow)"/>
+        <rect class="candle" x="47" y="44" width="16" height="36" rx="5"/>
+        <g class="flame"><path class="flame-o" d="M55 16 C 65 30 65 40 55 45 C 45 40 45 30 55 16 Z"/><path class="flame-i" d="M55 26 C 60 32 60 38 55 41 C 50 38 50 32 55 26 Z"/></g>
+        <path class="star" d="M24 30 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z"/>
+        <path class="star" d="M86 50 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5 z"/>
+      </svg></div>
+      <div class="ch-body"><span class="ch-num">第二幕・儼於形</span><h3>儼若思</h3><p>樣子端莊沉穩，像靜靜思考那樣，安安靜靜地專注。</p><button class="btn btn-ghost btn-sm ch-go" data-scene="2">▶ 進這一幕</button></div>
+    </article>
+    <article class="ch-card rv" style="--d:.19s">
+      <div class="ch-art ca3"><svg viewBox="0 0 110 96" aria-hidden="true">
+        <rect class="thought" x="18" y="18" width="62" height="42" rx="16"/>
+        <path class="thought" d="M38 58 l-6 14 16 -12 z"/>
+        <text class="tok-t" x="49" y="48" text-anchor="middle" font-size="26">♪</text>
+        <path class="ripple" d="M86 28 q 12 10 0 22" style="animation-delay:.3s"/>
+        <path class="ripple rp2" d="M96 22 q 16 16 0 34"/>
+      </svg></div>
+      <div class="ch-body"><span class="ch-num">第三幕・安於言</span><h3>安定辭</h3><p>想清楚再開口，話說得穩，聽的人心就跟著安定了。</p><button class="btn btn-ghost btn-sm ch-go" data-scene="3">▶ 進這一幕</button></div>
+    </article>
+    <article class="ch-card rv" style="--d:.26s">
+      <div class="ch-art ca4"><svg viewBox="0 0 110 96" aria-hidden="true">
+        <g transform="translate(55,6)"><g class="lant-in">
+          <path class="lant-str" d="M0 0 v14"/>
+          <circle class="lant-glow" cx="0" cy="44" r="26" filter="url(#tinyGlow)"/>
+          <rect class="lant-band" x="-11" y="12" width="22" height="7" rx="3.5"/>
+          <ellipse class="lant-body" cx="0" cy="44" rx="24" ry="26"/>
+          <path class="lant-str" d="M-11 26 q-6 18 0 36 M11 26 q6 18 0 36" fill="none"/>
+          <rect class="lant-band" x="-11" y="66" width="22" height="7" rx="3.5"/>
+          <path class="lant-tas" d="M0 73 v12"/>
+        </g></g>
+        <path class="star" d="M18 24 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3 z" fill="#e2a63d"/>
+        <path class="star" d="M90 40 l2.5 7 7 2.5 -7 2.5 -2.5 7 -2.5 -7 -7 -2.5 7 -2.5 z" fill="#e2a63d"/>
+      </svg></div>
+      <div class="ch-body"><span class="ch-num">第四幕・安民哉</span><h3>安民哉</h3><p>做到敬・思・辭，一個人的溫柔，變成一群人的安心！</p><button class="btn btn-ghost btn-sm ch-go" data-scene="4">▶ 進這一幕</button></div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= SCROLL / ORIGINAL ================= -->
+<section id="scroll">
+  <div class="sec-head rv"><span class="sec-seal">讀</span><div><h2>原文・白話對照</h2><p>點任何一句，直接跳到那一幕動畫。</p></div></div>
+  <div class="scroll-wrap">
+    <div class="scroll-art rv">
+      <svg id="scrollArt" viewBox="0 0 360 470" role="img" aria-label="曲禮原文卷軸">
+        <rect class="scroll-rod" x="18" y="10" width="324" height="20" rx="10"/>
+        <circle class="scroll-rod" cx="18" cy="20" r="12"/><circle class="scroll-rod" cx="342" cy="20" r="12"/>
+        <rect class="scroll-paper" x="38" y="30" width="284" height="404" rx="6"/>
+        <rect class="scroll-rod" x="18" y="434" width="324" height="20" rx="10"/>
+        <circle class="scroll-rod" cx="18" cy="444" r="12"/><circle class="scroll-rod" cx="342" cy="444" r="12"/>
+        <g id="scrollText"></g>
+        <g transform="translate(66,388)"><rect x="-17" y="-17" width="34" height="34" rx="6" fill="#cf4a2e" stroke="#40342c" stroke-width="2" transform="rotate(-5)"/><text x="0" y="8" text-anchor="middle" font-size="22" fill="#f9f1de" style="font-family:'Noto Serif TC',serif;font-weight:900" transform="rotate(-5)">禮</text></g>
+      </svg>
+    </div>
+    <div>
+      <div class="rows rv" id="rowsWrap">
+        <div class="rows-head"><span>原文</span><span>白話解說</span><span>生活裡的小實踐</span><span></span></div>
+      </div>
+      <p class="classic-note rv">📜 東漢・鄭玄注：「<b>毋不敬，禮主於敬。</b>」——禮的核心，就是一個「敬」字：對世界認真，世界也對你溫柔。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FLIP CARDS ================= -->
+<section id="cards">
+  <div class="sec-head rv"><span class="sec-seal">字</span><div><h2>字字珠璣</h2><p>點一下字卡，翻面看意思。</p></div></div>
+  <div class="grid">
+    <button class="fcard fc1 rv" style="--d:.05s" aria-label="毋，點一下翻面看意思">
+      <span class="finner">
+        <span class="fface ffront"><span class="fchar">毋</span><span class="fzy">ㄨˊ</span><span class="fhint">點我看意思 ↻</span></span>
+        <span class="fface fback"><b>不要、別</b><p>表示禁止的溫柔提醒。</p><span class="fex">毋不敬＝不要不恭敬喔！</span></span>
+      </span>
+    </button>
+    <button class="fcard fc2 rv" style="--d:.12s" aria-label="儼，點一下翻面看意思">
+      <span class="finner">
+        <span class="fface ffront"><span class="fchar">儼</span><span class="fzy">ㄧㄢˇ</span><span class="fhint">點我看意思 ↻</span></span>
+        <span class="fface fback"><b>端莊、恭敬</b><p>認認真真、穩穩當當的樣子。</p><span class="fex">儼若思＝端莊得像在沉思。</span></span>
+      </span>
+    </button>
+    <button class="fcard fc3 rv" style="--d:.19s" aria-label="辭，點一下翻面看意思">
+      <span class="finner">
+        <span class="fface ffront"><span class="fchar">辭</span><span class="fzy">ㄘˊ</span><span class="fhint">點我看意思 ↻</span></span>
+        <span class="fface fback"><b>言辭、話語</b><p>說出口的每一個字。</p><span class="fex">安定辭＝說話安詳沉穩。</span></span>
+      </span>
+    </button>
+    <button class="fcard fc4 rv" style="--d:.26s" aria-label="哉，點一下翻面看意思">
+      <span class="finner">
+        <span class="fface ffront"><span class="fchar">哉</span><span class="fzy">ㄗㄞ</span><span class="fhint">點我看意思 ↻</span></span>
+        <span class="fface fback"><b>呀、啊！</b><p>古人發出讚嘆的語氣詞。</p><span class="fex">安民哉＝大家多安心呀！</span></span>
+      </span>
+    </button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="seal">安</span>
+  <h3>敬於心・儼於形・安於言・安民哉</h3>
+  <p>出自《禮記・曲禮上》開篇。兩千多年前的這四句話，說的其實一直是同一件事——把溫柔，活成日常的樣子。</p>
+  <button id="topBtn" class="btn btn-ghost btn-sm">↑ 回到卷首</button>
+  <div class="foot-credit">曲禮小劇場 ✿ 以 HTML Canvas・SVG・Web Audio 手作演出</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,c){return (c||document).querySelector(s);};
+var $$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+var rand=function(a,b){return a+Math.random()*(b-a);};
+var hex2rgb=function(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];};
+var rgbStr=function(c){return 'rgb('+(c[0]|0)+','+(c[1]|0)+','+(c[2]|0)+')';};
+var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- story data ---------- */
+var SCENES=[
+ {kicker:'序幕',stageKicker:'序幕・開卷',title:'曲禮曰',zy:['ㄑㄩ','ㄌㄧˇ','ㄩㄝ'],pu:'：',
+  sub:'〈曲禮〉是《禮記》的第一篇，「曰」就是「說」。',
+  vern:'嗨～我是小書童阿禮！《禮記》一翻開，第一句就是「曲禮曰」。〈曲禮〉專門講生活裡大大小小的禮節，「曰」就是「說」的意思。準備好了嗎？跟著我，把這四句溫柔的話看完吧！',
+  tip:'小知識：《禮記》是儒家經典之一，〈曲禮〉記錄了古人日常行禮的細節。',
+  short:'《禮記・曲禮》開場：生活禮節小課堂開課囉！',
+  life:'翻開經典，從第一句讀起。',
+  sky:['#ffd9b0','#ffeacb','#fdf3dd'],
+  vars:{hillFar:'#e3cfa8',hillNear:'#cdb98d',ground:'#ead9ae',tree:'#b7a06b',grass:'#a8925f',sun:'#f2b544',robe:'#3f5d80',robeD:'#33506f',ribbon:'#cf4a2e'},
+  pose:'wave',fx:'petal',dur:13,beat:.62,oct:1,base:0},
+ {kicker:'第一幕',stageKicker:'第一幕・敬於心',title:'毋不敬',zy:['ㄨˊ','ㄅㄨˋ','ㄐㄧㄥˋ'],pu:'，',
+  sub:'毋＝不要。心懷恭敬，對人對事對萬物都尊重。',
+  vern:'「毋」是「不要」的意思。毋不敬＝心裡不要存著不恭敬！對人認真、對事仔細，連對小花小鳥都客客氣氣。你看，阿禮正在跟小鳥兒行禮呢——萬物都值得被溫柔對待。',
+  tip:'對幫你倒茶、遞東西的人，看著對方認真說一聲：謝謝你。',
+  short:'不要有不恭敬的心，對萬物都溫柔認真。',
+  life:'認真說一聲謝謝。',
+  sky:['#cde7cf','#eef2cf','#fdf4de'],
+  vars:{hillFar:'#b9d4a4',hillNear:'#93bd7f',ground:'#e6d8ab',tree:'#5f8f57',grass:'#6f9c60',sun:'#f2c14e',robe:'#3f5d80',robeD:'#33506f',ribbon:'#cf4a2e'},
+  pose:'bow',fx:'petal',dur:14,beat:.62,oct:1,base:2},
+ {kicker:'第二幕',stageKicker:'第二幕・儼於形',title:'儼若思',zy:['ㄧㄢˇ','ㄖㄨㄛˋ','ㄙ'],pu:'，',
+  sub:'儼＝端莊。儀態端正沉穩，彷彿若有所思。',
+  vern:'「儼」是端莊的樣子，「若思」像正在靜靜思考。坐有坐相、站有站相，神情安定專注。不是板著臉兇巴巴喔，是像小蠟燭的光——穩穩的、暖暖的，安靜地亮著。',
+  tip:'讀書或開會前，先深呼吸三次，把背輕輕挺直。',
+  short:'樣子端莊沉穩，像靜靜思考那樣專注。',
+  life:'深呼吸三次，把背挺直。',
+  sky:['#39466e','#6f5a86','#d99a76'],
+  vars:{hillFar:'#4a5578',hillNear:'#3c4666',ground:'#6b5f74',tree:'#33405c',grass:'#4c5a7a',sun:'#f2b544',robe:'#5f82ad',robeD:'#4b6a92',ribbon:'#e2a63d'},
+  pose:'sit',fx:'mote',dur:14,beat:.95,oct:.5,base:1},
+ {kicker:'第三幕',stageKicker:'第三幕・安於言',title:'安定辭',zy:['ㄢ','ㄉㄧㄥˋ','ㄘˊ'],pu:'。',
+  sub:'辭＝言辭。說話安詳沉穩，不急躁、不輕浮。',
+  vern:'「辭」是說出口的話。安定辭＝說話要安詳沉穩：想清楚再開口，不急不搶、不大吼大叫。好好說話像春風吹過風鈴，聽的人心也跟著安定下來。小兔子聽得耳朵都豎起來了呢！',
+  tip:'想生氣的時候，先在心裡數三秒，再慢慢地說。',
+  short:'想清楚再開口，話說得穩，人心就安。',
+  life:'生氣前，先數三秒。',
+  sky:['#c7e6de','#e9f2d9','#fdf4de'],
+  vars:{hillFar:'#a9cfc0',hillNear:'#7fb59f',ground:'#e8d9ae',tree:'#4f8f7d',grass:'#5f9c86',sun:'#f2c14e',robe:'#3f5d80',robeD:'#33506f',ribbon:'#cf4a2e'},
+  pose:'talk',fx:'note',dur:14,beat:.6,oct:1,base:3},
+ {kicker:'第四幕',stageKicker:'第四幕・安民哉',title:'安民哉',zy:['ㄢ','ㄇㄧㄣˊ','ㄗㄞ'],pu:'！',
+  sub:'哉＝呀！由內而外的修養，讓眾人都安心。',
+  vern:'心裡有敬、樣子端莊、說話安定——三件小事都做到，身邊的人自然覺得安心又舒服，這就是「安民哉」！一個人的溫柔，變成一群人的安心，這不就是最棒的魔法嗎？♪',
+  tip:'把今天的溫柔送給三個人：一個微笑、一句好話、一次讓座。',
+  short:'做到敬・思・辭，大家就都安心啦！',
+  life:'把溫柔送給三個人。',
+  sky:['#ffcf8f','#f0916d','#b06a88'],
+  vars:{hillFar:'#8f5f7e',hillNear:'#6f4a68',ground:'#e0b98a',tree:'#5f4a63',grass:'#7a5a70',sun:'#ff9d4d',robe:'#c14f33',robeD:'#a8432c',ribbon:'#e2a63d'},
+  pose:'cheer',fx:'spark',dur:15,beat:.5,oct:1,base:4}
+];
+var DOT_LABELS=['序','敬','思','辭','安'];
+
+/* ---------- state ---------- */
+var S={i:0,playing:false,speed:1,zy:false,sound:true,elapsed:0,typeT:0,shown:0,typeDone:false,ended:false};
+
+/* ---------- dom refs ---------- */
+var stageSvg=$('#stageSvg'),stageFrame=$('#stageFrame'),charSlot=$('#charSlot'),heroCharSlot=$('#heroCharSlot');
+var fxCanvas=$('#fxCanvas'),bgCanvas=$('#bgCanvas');
+var skyStops=[$('#skyS1'),$('#skyS2'),$('#skyS3')];
+var stageKicker=$('#stageKicker'),lineKicker=$('#lineKicker'),lineTitle=$('#lineTitle'),lineSub=$('#lineSub');
+var typeText=$('#typeText'),bubbleCard=$('#bubbleCard'),tipText=$('#tipText');
+var playBtn=$('#playBtn'),prevBtn=$('#prevBtn'),nextBtn=$('#nextBtn'),dotsWrap=$('#dots');
+var progFill=$('#progFill'),timecode=$('#timecode'),speedSel=$('#speedSel'),zyBtn=$('#zyBtn');
+var replayBtn=$('#replayBtn'),dlBtn=$('#dlBtn'),endcard=$('#endcard');
+var musicBtn=$('#musicBtn'),musicLabel=$('#musicLabel'),toastEl=$('#toast');
+
+/* ---------- character builder ---------- */
+function scholarSVG(){
+ return '<ellipse class="a-shadow" cx="0" cy="4" rx="84" ry="13"/>'+
+ '<g class="a-bob"><g class="a-figure">'+
+  '<path class="a-robe" d="M -30 -152 C -50 -100 -63 -42 -69 -2 Q 0 12 69 -2 C 63 -42 50 -100 30 -152 Z"/>'+
+  '<path class="a-hem" d="M -66 -12 Q 0 4 66 -12 L 69 -2 Q 0 12 -69 -2 Z"/>'+
+  '<rect class="a-sash" x="-45" y="-98" width="90" height="17" rx="8"/>'+
+  '<path class="a-tail" d="M -6 -84 L -12 -46 L 0 -50 L 10 -44 L 6 -84 Z"/>'+
+  '<circle class="a-knot" cx="0" cy="-89" r="7"/>'+
+  '<path class="a-collar" d="M -27 -152 L 0 -116 L 27 -152 L 17 -158 L 0 -132 L -17 -158 Z"/>'+
+  '<g transform="translate(-32,-136)"><g class="a-arm-l">'+
+    '<path class="a-sleeve" d="M0 -6 C -22 2 -38 26 -44 58 C -46 70 -34 76 -22 72 C -8 66 -2 44 2 22 Z"/>'+
+    '<circle class="a-hand" cx="-36" cy="64" r="11"/>'+
+  '</g></g>'+
+  '<g transform="translate(32,-136)"><g class="a-arm-r">'+
+    '<path class="a-sleeve" d="M0 -6 C 22 2 38 26 44 58 C 46 70 34 76 22 72 C 8 66 2 44 -2 22 Z"/>'+
+    '<circle class="a-hand" cx="36" cy="64" r="11"/>'+
+  '</g></g>'+
+  '<g class="a-head">'+
+    '<circle class="a-face" cx="0" cy="-196" r="60"/>'+
+    '<path class="a-hair" d="M -59 -206 A 60 60 0 0 1 59 -206 L 59 -196 Q 45 -207 30 -195 Q 15 -208 0 -196 Q -15 -208 -30 -195 Q -45 -207 -59 -196 Z"/>'+
+    '<circle class="a-bun" cx="0" cy="-268" r="20"/>'+
+    '<path class="a-ribbon" d="M -20 -258 L -34 -270 L -26 -250 Z M 20 -258 L 34 -270 L 26 -250 Z"/>'+
+    '<rect class="a-ribbon" x="-12" y="-256" width="24" height="8" rx="4"/>'+
+    '<g class="a-eyes">'+
+      '<circle class="a-eye" cx="-22" cy="-188" r="6.5"/><circle class="a-eye" cx="22" cy="-188" r="6.5"/>'+
+      '<circle class="a-eye-hl" cx="-19.5" cy="-190.5" r="2"/><circle class="a-eye-hl" cx="24.5" cy="-190.5" r="2"/>'+
+    '</g>'+
+    '<g class="a-eyes-happy"><path d="M -30 -186 Q -22 -195 -14 -186"/><path d="M 14 -186 Q 22 -195 30 -186"/></g>'+
+    '<ellipse class="a-blush" cx="-40" cy="-176" rx="9" ry="6"/><ellipse class="a-blush" cx="40" cy="-176" rx="9" ry="6"/>'+
+    '<path class="a-mouth-smile" d="M -8 -168 Q 0 -160 8 -168"/>'+
+    '<ellipse class="a-mouth-talk" cx="0" cy="-165" rx="7" ry="8"/>'+
+    '<path class="a-mouth-open" d="M -11 -170 Q 0 -154 11 -170 Z"/>'+
+  '</g>'+
+ '</g></g>';
+}
+charSlot.innerHTML=scholarSVG();
+heroCharSlot.innerHTML=scholarSVG();
+$$('.friend').forEach(function(g){g.innerHTML=scholarSVG();});
+
+/* ---------- hero vertical quote ---------- */
+(function(){
+ var phrases=['曲禮曰：','毋不敬，','儼若思，','安定辭。','安民哉！'];
+ var host=$('#heroQuote'),n=0,html='';
+ phrases.forEach(function(ph){
+  html+='<div class="hq-col">';
+  ph.split('').forEach(function(ch){
+   var pu='：，。！'.indexOf(ch)>=0;
+   html+='<span class="qch'+(pu?' qpu':'')+'" style="animation-delay:'+(0.25+n*0.07).toFixed(2)+'s">'+ch+'</span>';
+   n++;
+  });
+  html+='</div>';
+ });
+ html+='<span class="hq-seal">安民</span>';
+ host.innerHTML=html;
+})();
+
+/* ---------- ticker ---------- */
+(function(){
+ var unit='<span>毋不敬 <i>✿</i> 儼若思 <i>✿</i> 安定辭 <i>✿</i> 安民哉 <i>✿</i> 禮主於敬 <i>✿</i> </span>';
+ $('#tickerTrack').innerHTML=unit+unit+unit+unit+unit+unit;
+})();
+
+/* ---------- scroll artwork text ---------- */
+(function(){
+ var NS='http://www.w3.org/2000/svg';
+ var g=$('#scrollText');
+ var phrases=['曲禮曰：','毋不敬，','儼若思，','安定辭。','安民哉！'];
+ phrases.forEach(function(ph,ci){
+  var x=292-ci*52;
+  ph.split('').forEach(function(ch,ri){
+   var t=document.createElementNS(NS,'text');
+   var pu='：，。！'.indexOf(ch)>=0;
+   t.setAttribute('x',x);t.setAttribute('y',72+ri*46);
+   t.setAttribute('text-anchor','middle');
+   t.setAttribute('font-size',pu?20:30);
+   t.setAttribute('fill',pu?'#cf4a2e':(ci===0?'#a83a24':'#40342c'));
+   t.setAttribute('style',"font-family:'Noto Serif TC','PMingLiU',serif;font-weight:900");
+   t.textContent=ch;
+   g.appendChild(t);
+  });
+ });
+})();
+
+/* ---------- dots ---------- */
+var dotEls=[];
+DOT_LABELS.forEach(function(lb,k){
+ var b=document.createElement('button');
+ b.className='dot';b.textContent=lb;b.setAttribute('role','tab');
+ b.setAttribute('aria-label','第'+(k+1)+'幕');
+ b.addEventListener('click',function(){ensureAudio();pop();setScene(k,{play:S.playing&&!S.ended});});
+ dotsWrap.appendChild(b);dotEls.push(b);
+});
+
+/* ---------- rows ---------- */
+(function(){
+ var wrap=$('#rowsWrap');
+ SCENES.forEach(function(sc,k){
+  var b=document.createElement('button');
+  b.className='row rv';b.style.setProperty('--d',(k*0.06)+'s');
+  b.setAttribute('aria-label','播放'+sc.title+'那一幕');
+  b.innerHTML='<span class="r-orig">'+sc.title+sc.pu+'</span><span class="r-vern">'+sc.short+'</span><span class="r-life">'+sc.life+'</span><span class="r-play">▶</span>';
+  b.addEventListener('click',function(){ensureAudio();setScene(k,{play:true});$('#theater').scrollIntoView({behavior:'smooth'});});
+  wrap.appendChild(b);
+ });
+})();
+
+/* ---------- toast ---------- */
+var toastTimer=null;
+function toast(msg){
+ toastEl.textContent=msg;toastEl.classList.add('show');
+ if(toastTimer)clearTimeout(toastTimer);
+ toastTimer=setTimeout(function(){toastEl.classList.remove('show');},2600);
+}
+
+/* ---------- audio ---------- */
+var AC=null,master=null,nextNote=0,nextDrone=0,melIdx=5,noteCount=0,droneFlip=false;
+var STEPS=[0,2,4,7,9,12,14,16,19,21,24];
+var SCALE=STEPS.map(function(s){return 261.63*Math.pow(2,s/12);});
+function ensureAudio(){
+ try{
+  if(AC){if(AC.state==='suspended'&&S.sound)AC.resume();return;}
+  var Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
+  AC=new Ctx();
+  master=AC.createGain();master.gain.value=S.sound?0.9:0;
+  var dl=AC.createDelay(1);dl.delayTime.value=.28;
+  var fb=AC.createGain();fb.gain.value=.22;
+  var wet=AC.createGain();wet.gain.value=.15;
+  master.connect(AC.destination);
+  master.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(AC.destination);
+  nextNote=AC.currentTime+.4;nextDrone=AC.currentTime+1;
+  if(AC.state==='suspended')AC.resume();
+ }catch(e){}
+}
+function pluck(t,f,vel,dur){
+ if(!AC||!S.sound)return;
+ vel=vel||.12;dur=dur||1.6;
+ var g=AC.createGain();
+ g.gain.setValueAtTime(0,t);
+ g.gain.linearRampToValueAtTime(vel,t+.012);
+ g.gain.exponentialRampToValueAtTime(.0004,t+dur);
+ var lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2400;lp.Q.value=.6;
+ var o1=AC.createOscillator();o1.type='triangle';o1.frequency.value=f;
+ var o2=AC.createOscillator();o2.type='sine';o2.frequency.value=f*2.004;
+ var g2=AC.createGain();g2.gain.value=.32;
+ o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);g.connect(master);
+ o1.start(t);o2.start(t);o1.stop(t+dur+.1);o2.stop(t+dur+.1);
+}
+function drone(t,f){
+ if(!AC||!S.sound)return;
+ var o=AC.createOscillator();o.type='sine';o.frequency.value=f;
+ var g=AC.createGain();
+ g.gain.setValueAtTime(0,t);
+ g.gain.linearRampToValueAtTime(.045,t+1.4);
+ g.gain.linearRampToValueAtTime(0,t+5.5);
+ o.connect(g);g.connect(master);o.start(t);o.stop(t+5.6);
+}
+function gliss(i){
+ if(!AC||!S.sound)return;
+ var sc=SCENES[i],t=AC.currentTime+.03;
+ for(var k=0;k<5;k++){
+  var idx=clamp(sc.base+k,0,SCALE.length-1);
+  pluck(t+k*.07,SCALE[idx]*sc.oct,.09,1.2);
+ }
+}
+function pop(){if(AC&&S.sound)pluck(AC.currentTime+.01,SCALE[9],.055,.32);}
+function fanfare(){
+ if(!AC||!S.sound)return;
+ var t=AC.currentTime+.05,seq=[0,4,7,9,12,16];
+ seq.forEach(function(s,k){pluck(t+k*.1,261.63*Math.pow(2,s/12),.11,1.6);});
+ pluck(t+.75,SCALE[7],.09,2.2);pluck(t+.75,SCALE[10],.09,2.2);
+}
+function audioTick(){
+ if(!AC||!S.sound||AC.state!=='running')return;
+ var now=AC.currentTime,sc=SCENES[S.i],guard=0;
+ while(nextNote<now+.18&&guard<4){
+  guard++;
+  melIdx=clamp(melIdx+[-2,-1,-1,1,1,2][Math.floor(Math.random()*6)],0,SCALE.length-1);
+  if(noteCount%9!==8){
+   pluck(nextNote,SCALE[melIdx]*sc.oct,rand(.09,.15),1.7);
+   if(Math.random()<.16)pluck(nextNote+.02,SCALE[clamp(melIdx-2,0,10)]*sc.oct,.06,1.4);
+  }
+  noteCount++;
+  nextNote+=sc.beat*[1,1,1.5,2][Math.floor(Math.random()*4)];
+  if(noteCount%9===8)nextNote+=sc.beat*1.5;
+ }
+ if(nextDrone<now+.1){
+  drone(nextDrone,droneFlip?98:130.81);droneFlip=!droneFlip;nextDrone+=8.5;
+ }
+}
+musicBtn.addEventListener('click',function(){
+ S.sound=!S.sound;ensureAudio();
+ if(AC&&master)master.gain.setTargetAtTime(S.sound?0.9:0,AC.currentTime,.08);
+ musicBtn.classList.toggle('off',!S.sound);
+ musicBtn.setAttribute('aria-pressed',String(S.sound));
+ musicLabel.textContent=S.sound?'配樂・開':'配樂・關';
+ musicBtn.querySelector('.m-ico').textContent=S.sound?'♫':'✕';
+ toast(S.sound?'♫ 古樂響起囉':'配樂已靜音');
+ if(S.sound)pop();
+});
+var gestured=false;
+function firstGesture(){if(gestured)return;gestured=true;ensureAudio();}
+window.addEventListener('pointerdown',firstGesture,{passive:true});
+window.addEventListener('keydown',firstGesture);
+setTimeout(function(){if(!AC&&S.sound)toast('♪ 點一下頁面，古樂就響起囉');},1800);
+
+/* ---------- scene engine ---------- */
+var skyCur=SCENES[0].sky.map(hex2rgb),skyTarget=SCENES[0].sky.map(hex2rgb),skyApplied='';
+var pulseTimer=null,boingTimer=null;
+function buildTitle(sc){
+ var html='';
+ sc.title.split('').forEach(function(ch,k){
+  html+='<span class="ch" style="animation-delay:'+(k*0.1)+'s"><ruby>'+ch+'<rt>'+sc.zy[k]+'</rt></ruby></span>';
+ });
+ html+='<span class="pu">'+sc.pu+'</span>';
+ lineTitle.innerHTML=html;
+}
+function updateDots(){
+ dotEls.forEach(function(d,k){
+  d.classList.toggle('cur',k===S.i);
+  d.classList.toggle('seen',k<S.i);
+  d.setAttribute('aria-selected',String(k===S.i));
+ });
+ timecode.textContent='第 '+(S.i+1)+' / '+SCENES.length+' 幕';
+}
+function setPlaying(v){
+ if(v&&S.ended){setScene(0,{play:true,silent:true});return;}
+ S.playing=v;
+ playBtn.textContent=v?'❚❚':'▶';
+ playBtn.setAttribute('aria-label',v?'暫停':'播放');
+ playBtn.classList.toggle('hintpulse',!v&&!S.ended&&S.elapsed===0);
+}
+function setScene(i,opts){
+ opts=opts||{};
+ i=((i%SCENES.length)+SCENES.length)%SCENES.length;
+ S.i=i;S.elapsed=0;S.typeT=0;S.shown=0;S.typeDone=false;S.ended=false;
+ var sc=SCENES[i];
+ stageSvg.setAttribute('data-scene',String(i));
+ charSlot.setAttribute('data-pose',sc.pose);
+ Object.keys(sc.vars).forEach(function(k){stageSvg.style.setProperty('--'+k,sc.vars[k]);});
+ skyTarget=sc.sky.map(hex2rgb);
+ fxMode=sc.fx;
+ stageKicker.textContent=sc.stageKicker;
+ lineKicker.textContent=sc.stageKicker;
+ buildTitle(sc);
+ lineSub.textContent=sc.sub;
+ tipText.textContent=sc.tip;
+ typeText.textContent='';
+ bubbleCard.classList.remove('done');
+ progFill.style.width='0%';
+ endcard.classList.remove('show');
+ updateDots();
+ if(opts.play!==undefined)setPlaying(opts.play);
+ else playBtn.classList.toggle('hintpulse',!S.playing&&S.elapsed===0);
+ if(!opts.silent)gliss(i);
+ stageFrame.classList.remove('pulse');
+ void stageFrame.offsetWidth;
+ stageFrame.classList.add('pulse');
+ if(pulseTimer)clearTimeout(pulseTimer);
+ pulseTimer=setTimeout(function(){stageFrame.classList.remove('pulse');},650);
+}
+function finish(){
+ S.playing=false;S.ended=true;
+ playBtn.textContent='▶';playBtn.setAttribute('aria-label','重新播放');
+ playBtn.classList.remove('hintpulse');
+ progFill.style.width='100%';
+ endcard.classList.add('show');
+ fanfare();burst();
+}
+playBtn.addEventListener('click',function(){ensureAudio();pop();setPlaying(!S.playing);});
+prevBtn.addEventListener('click',function(){ensureAudio();pop();setScene(S.i-1,{play:S.playing&&!S.ended});});
+nextBtn.addEventListener('click',function(){ensureAudio();pop();setScene(S.i+1,{play:S.playing&&!S.ended});});
+speedSel.addEventListener('change',function(){S.speed=parseFloat(speedSel.value)||1;pop();toast('播放速度：'+speedSel.options[speedSel.selectedIndex].text);});
+zyBtn.addEventListener('click',function(){
+ S.zy=!S.zy;
+ lineTitle.classList.toggle('zy-off',!S.zy);
+ zyBtn.textContent=S.zy?'注音 開':'注音 關';
+ zyBtn.setAttribute('aria-pressed',String(S.zy));
+ pop();toast(S.zy?'注音開啟：字上小字就是讀音':'注音已隱藏');
+});
+replayBtn.addEventListener('click',function(){ensureAudio();setScene(0,{play:true});toast('從序幕重新開演 ♪');});
+$('#endReplay').addEventListener('click',function(){ensureAudio();setScene(0,{play:true});});
+function startShow(){ensureAudio();setScene(0,{play:true});$('#theater').scrollIntoView({behavior:'smooth'});}
+$('#heroPlay').addEventListener('click',startShow);
+$('#navPlay').addEventListener('click',startShow);
+$$('.ch-go').forEach(function(b){
+ b.addEventListener('click',function(){ensureAudio();setScene(parseInt(b.getAttribute('data-scene'),10),{play:true});$('#theater').scrollIntoView({behavior:'smooth'});});
+});
+$('#topBtn').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+
+/* ---------- export SVG ---------- */
+function exportSVG(){
+ try{
+  var clone=stageSvg.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.setAttribute('xmlns','http://www.w3.org/2000/svg');
+  clone.setAttribute('width','960');clone.setAttribute('height','600');
+  var st=document.createElementNS('http://www.w3.org/2000/svg','style');
+  st.textContent=document.getElementById('stageCss').textContent;
+  clone.insertBefore(st,clone.firstChild);
+  var blob=new Blob([new XMLSerializer().serializeToString(clone)],{type:'image/svg+xml;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='曲禮小劇場-'+SCENES[S.i].kicker+'-'+SCENES[S.i].title+'.svg';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast('已收藏此幕 SVG ✿ 用瀏覽器打開還會動喔');
+ }catch(e){toast('收藏失敗，請再試一次');}
+}
+dlBtn.addEventListener('click',function(){pop();exportSVG();});
+$('#endDl').addEventListener('click',function(){pop();exportSVG();});
+
+/* ---------- flip cards ---------- */
+$$('.fcard').forEach(function(c){
+ c.addEventListener('click',function(){c.classList.toggle('flipped');pop();});
+});
+
+/* ---------- stage play poke ---------- */
+stageFrame.addEventListener('click',function(e){
+ if(endcard.classList.contains('show'))return;
+ var r=fxCanvas.getBoundingClientRect();
+ spawnHearts(e.clientX-r.left,e.clientY-r.top);
+ charSlot.classList.remove('boing');void stageFrame.offsetWidth;charSlot.classList.add('boing');
+ if(boingTimer)clearTimeout(boingTimer);
+ boingTimer=setTimeout(function(){charSlot.classList.remove('boing');},600);
+ if(AC&&S.sound)pluck(AC.currentTime+.01,SCALE[7+Math.floor(Math.random()*4)],.07,.5);
+});
+
+/* ---------- keyboard ---------- */
+var theaterVisible=false;
+window.addEventListener('keydown',function(e){
+ var tag=(e.target&&e.target.tagName)||'';
+ if(tag==='INPUT'||tag==='SELECT'||tag==='TEXTAREA')return;
+ if(e.key==='m'||e.key==='M'){musicBtn.click();return;}
+ if(!theaterVisible)return;
+ if(e.key==='ArrowRight'){ensureAudio();pop();setScene(S.i+1,{play:S.playing&&!S.ended});}
+ else if(e.key==='ArrowLeft'){ensureAudio();pop();setScene(S.i-1,{play:S.playing&&!S.ended});}
+ else if(e.key===' '&&tag!=='BUTTON'&&tag!=='A'){e.preventDefault();ensureAudio();pop();setPlaying(!S.playing);}
+});
+
+/* ---------- canvases ---------- */
+var DPR=Math.min(window.devicePixelRatio||1,2);
+var bgCtx=bgCanvas.getContext('2d'),fxCtx=fxCanvas.getContext('2d');
+var bgW=0,bgH=0,fxW=0,fxH=0;
+function fitBg(){bgW=window.innerWidth;bgH=window.innerHeight;bgCanvas.width=bgW*DPR;bgCanvas.height=bgH*DPR;bgCtx.setTransform(DPR,0,0,DPR,0,0);}
+function fitFx(){var r=stageFrame.getBoundingClientRect();fxW=Math.max(1,r.width);fxH=Math.max(1,r.height);fxCanvas.width=fxW*DPR;fxCanvas.height=fxH*DPR;fxCtx.setTransform(DPR,0,0,DPR,0,0);}
+fitBg();fitFx();
+window.addEventListener('resize',function(){DPR=Math.min(window.devicePixelRatio||1,2);fitBg();fitFx();});
+if(window.ResizeObserver){new ResizeObserver(function(){fitFx();}).observe(stageFrame);}
+
+var PETAL_COLORS=['#f2a6a0','#f7c8b8','#e8b4c8'];
+var SPARK_COLORS=['#e2a63d','#cf4a2e','#5f8f57','#a34d68','#3f7f7a','#f0a08c'];
+var bgPetals=[],bgOrbs=[],fxParts=[];
+var fxMode='petal',fxAcc=0;
+var accentCur=hex2rgb('#e2a63d'),accentTarget=hex2rgb('#e2a63d');
+(function(){
+ var np=reduced?8:22;
+ for(var i=0;i<np;i++)bgPetals.push({x:rand(0,1),y:rand(0,1),r:rand(3,6.5),vy:rand(14,30),ph:rand(0,6.28),rot:rand(0,6.28),vr:rand(-1.4,1.4),c:PETAL_COLORS[i%3]});
+ for(var j=0;j<(reduced?4:9);j++)bgOrbs.push({x:rand(0,1),y:rand(0,1),r:rand(46,110),ph:rand(0,6.28),sp:rand(.06,.16)});
+})();
+function spawnFx(){
+ if(fxParts.length>150)return;
+ if(fxMode==='petal'){
+  fxParts.push({kind:'petal',x:rand(-20,fxW),y:-14,r:rand(4,8),vy:rand(26,52),vx:rand(-8,8),ph:rand(0,6.28),rot:rand(0,6.28),vr:rand(-2,2),c:PETAL_COLORS[Math.floor(rand(0,3))],a:rand(.6,.9)});
+ }else if(fxMode==='mote'){
+  fxParts.push({kind:'mote',x:rand(0,fxW),y:fxH+10,r:rand(1.5,3.6),vy:rand(12,26),ph:rand(0,6.28),c:Math.random()<.5?'#f6e7c6':'#a9b8e8',a:1});
+ }else if(fxMode==='note'){
+  if(fxParts.filter(function(p){return p.kind==='note';}).length>=12)return;
+  fxParts.push({kind:'note',x:rand(fxW*.35,fxW*.9),y:fxH*.75,vy:rand(18,32),ph:rand(0,6.28),size:rand(15,24),g:Math.random()<.5?'♪':'♩',c:Math.random()<.6?'#3f7f7a':'#e2a63d',a:0,life:0});
+ }else if(fxMode==='spark'){
+  var lant=Math.random()<.22;
+  fxParts.push({kind:'spark',x:rand(0,fxW),y:fxH+12,r:lant?rand(5,8):rand(1.6,3.6),vy:lant?rand(10,16):rand(20,42),ph:rand(0,6.28),c:Math.random()<.7?'#f2c14e':'#ff9d6b',a:1,lant:lant});
+ }
+}
+function burst(){
+ for(var i=0;i<(reduced?30:80);i++){
+  var ang=rand(0,6.28),sp=rand(90,330);
+  fxParts.push({kind:'burst',x:fxW/2,y:fxH*.42,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp-140,rot:rand(0,6.28),vr:rand(-6,6),r:rand(3,6),c:SPARK_COLORS[i%6],life:rand(1,1.7),a:1});
+ }
+}
+function spawnHearts(x,y){
+ for(var i=0;i<6;i++){
+  fxParts.push({kind:'heart',x:x+rand(-8,8),y:y+rand(-6,6),vx:rand(-55,55),vy:-rand(60,150),r:rand(5,9),c:Math.random()<.5?'#e77e8f':'#cf4a2e',life:rand(.7,1.1),a:1});
+ }
+}
+function drawHeart(ctx,x,y,s){
+ ctx.beginPath();
+ ctx.moveTo(x,y+s*.3);
+ ctx.bezierCurveTo(x,y,x-s*.5,y,x-s*.5,y+s*.3);
+ ctx.bezierCurveTo(x-s*.5,y+s*.6,x,y+s*.8,x,y+s);
+ ctx.bezierCurveTo(x,y+s*.8,x+s*.5,y+s*.6,x+s*.5,y+s*.3);
+ ctx.bezierCurveTo(x+s*.5,y,x,y,x,y+s*.3);
+ ctx.fill();
+}
+var T=0;
+function drawBg(dt){
+ bgCtx.clearRect(0,0,bgW,bgH);
+ var ac=accentCur;
+ for(var j=0;j<bgOrbs.length;j++){
+  var o=bgOrbs[j];
+  var ox=(o.x+Math.sin(T*o.sp+o.ph)*.04)*bgW;
+  var oy=(o.y+Math.cos(T*o.sp*.8+o.ph)*.04)*bgH;
+  bgCtx.fillStyle='rgba('+(ac[0]|0)+','+(ac[1]|0)+','+(ac[2]|0)+',0.05)';
+  bgCtx.beginPath();bgCtx.arc(ox,oy,o.r,0,6.28);bgCtx.fill();
+  bgCtx.beginPath();bgCtx.arc(ox,oy,o.r*.62,0,6.28);bgCtx.fill();
+ }
+ for(var i=0;i<bgPetals.length;i++){
+  var p=bgPetals[i];
+  p.y+=p.vy*dt/bgH;p.x+=Math.sin(T*1.1+p.ph)*.0004;p.rot+=p.vr*dt;
+  if(p.y>1.05){p.y=-.05;p.x=rand(0,1);}
+  bgCtx.save();
+  bgCtx.translate(p.x*bgW,p.y*bgH);bgCtx.rotate(p.rot);bgCtx.scale(1,.72);
+  bgCtx.globalAlpha=.5;bgCtx.fillStyle=p.c;
+  bgCtx.beginPath();bgCtx.arc(0,0,p.r,0,6.28);bgCtx.fill();
+  bgCtx.restore();
+ }
+ bgCtx.globalAlpha=1;
+}
+function drawFx(dt){
+ fxCtx.clearRect(0,0,fxW,fxH);
+ fxAcc+=dt;
+ var rate=fxMode==='note'?.8:(fxMode==='mote'?.3:.4);
+ if(fxAcc>rate){fxAcc=0;spawnFx();}
+ for(var i=fxParts.length-1;i>=0;i--){
+  var p=fxParts[i],dead=false;
+  if(p.kind==='petal'){
+   p.y+=p.vy*dt;p.x+=p.vx*dt+Math.sin(T*1.4+p.ph)*22*dt;p.rot+=p.vr*dt;
+   if(p.y>fxH+18)dead=true;
+   fxCtx.save();fxCtx.translate(p.x,p.y);fxCtx.rotate(p.rot);fxCtx.scale(1,.72);
+   fxCtx.globalAlpha=p.a;fxCtx.fillStyle=p.c;
+   fxCtx.beginPath();fxCtx.arc(0,0,p.r,0,6.28);fxCtx.fill();fxCtx.restore();
+  }else if(p.kind==='mote'){
+   p.y-=p.vy*dt;p.x+=Math.sin(T+p.ph)*10*dt;
+   if(p.y<-12)dead=true;
+   fxCtx.globalAlpha=.3+.5*Math.abs(Math.sin(T*2+p.ph));
+   fxCtx.fillStyle=p.c;fxCtx.beginPath();fxCtx.arc(p.x,p.y,p.r,0,6.28);fxCtx.fill();
+  }else if(p.kind==='note'){
+   p.life+=dt;p.y-=p.vy*dt;p.x+=Math.sin(T*1.6+p.ph)*16*dt;
+   p.a=Math.min(1,p.life*2)*clamp((fxH*.75-p.y)/(fxH*.4)+1,0,1);
+   if(p.y<-24)dead=true;
+   fxCtx.globalAlpha=clamp(p.a,0,1)*.9;fxCtx.fillStyle=p.c;
+   fxCtx.font=p.size+'px "Noto Sans TC",sans-serif';
+   fxCtx.fillText(p.g,p.x,p.y);
+  }else if(p.kind==='spark'){
+   p.y-=p.vy*dt;p.x+=Math.sin(T*1.2+p.ph)*12*dt;
+   if(p.y<-16)dead=true;
+   if(p.lant){
+    fxCtx.save();fxCtx.globalAlpha=.9;
+    fxCtx.shadowColor='#ffbf69';fxCtx.shadowBlur=14;
+    fxCtx.fillStyle='#d95a35';
+    fxCtx.beginPath();
+    if(fxCtx.roundRect)fxCtx.roundRect(p.x-p.r*.8,p.y-p.r,p.r*1.6,p.r*2,3);else fxCtx.rect(p.x-p.r*.8,p.y-p.r,p.r*1.6,p.r*2);
+    fxCtx.fill();
+    fxCtx.shadowBlur=0;fxCtx.fillStyle='#f2c14e';
+    fxCtx.fillRect(p.x-p.r*.8,p.y-p.r,p.r*1.6,2);
+    fxCtx.fillRect(p.x-p.r*.8,p.y+p.r-2,p.r*1.6,2);
+    fxCtx.restore();
+   }else{
+    fxCtx.globalAlpha=.35+.6*Math.abs(Math.sin(T*3+p.ph));
+    fxCtx.fillStyle=p.c;fxCtx.beginPath();fxCtx.arc(p.x,p.y,p.r,0,6.28);fxCtx.fill();
+   }
+  }else if(p.kind==='burst'){
+   p.life-=dt;p.vy+=260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
+   if(p.life<=0)dead=true;
+   fxCtx.save();fxCtx.translate(p.x,p.y);fxCtx.rotate(p.rot);
+   fxCtx.globalAlpha=clamp(p.life,0,1);fxCtx.fillStyle=p.c;
+   fxCtx.fillRect(-p.r,-p.r*.6,p.r*2,p.r*1.2);fxCtx.restore();
+  }else if(p.kind==='heart'){
+   p.life-=dt;p.vy+=120*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+   if(p.life<=0)dead=true;
+   fxCtx.globalAlpha=clamp(p.life*1.4,0,1);fxCtx.fillStyle=p.c;
+   drawHeart(fxCtx,p.x,p.y,p.r);
+  }
+  if(dead)fxParts.splice(i,1);
+ }
+ fxCtx.globalAlpha=1;
+}
+
+/* ---------- observers ---------- */
+var revealIO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+ es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');revealIO.unobserve(en.target);}});
+},{threshold:.12}):null;
+$$('.rv').forEach(function(el){if(revealIO)revealIO.observe(el);else el.classList.add('in');});
+var spyLinks={};
+$$('.nav-links a').forEach(function(a){spyLinks[a.getAttribute('data-spy')]=a;});
+var SECTION_ACCENT={hero:'#e2a63d',theater:'#cf4a2e',chapters:'#5f8f57',scroll:'#3f5d80',cards:'#a34d68'};
+var spyIO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+ es.forEach(function(en){
+  if(en.isIntersecting){
+   var id=en.target.id;
+   Object.keys(spyLinks).forEach(function(k){spyLinks[k].classList.toggle('act',k===id);});
+   if(SECTION_ACCENT[id])accentTarget=hex2rgb(SECTION_ACCENT[id]);
+  }
+ });
+},{rootMargin:'-40% 0px -50% 0px'}):null;
+['hero','theater','chapters','scroll','cards'].forEach(function(id){var el=document.getElementById(id);if(el&&spyIO)spyIO.observe(el);});
+var theaterIO=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+ es.forEach(function(en){theaterVisible=en.isIntersecting;});
+},{threshold:.15}):null;
+if(theaterIO)theaterIO.observe($('#theater'));else theaterVisible=true;
+
+/* ---------- blink ---------- */
+function scheduleBlink(){
+ setTimeout(function(){
+  $$('.a-eyes').forEach(function(g){g.classList.add('blink');});
+  setTimeout(function(){$$('.a-eyes').forEach(function(g){g.classList.remove('blink');});},130);
+  scheduleBlink();
+ },rand(2200,4600));
+}
+scheduleBlink();
+
+/* ---------- parallax ---------- */
+var plxEls=$$('[data-plx]').map(function(el){return {el:el,f:parseFloat(el.getAttribute('data-plx'))||.1};});
+
+/* ---------- master loop ---------- */
+var lastT=performance.now();
+function tick(now){
+ var dt=Math.min(.05,(now-lastT)/1000);lastT=now;T+=dt;
+ /* story progress */
+ if(S.playing&&!S.ended){
+  var sc=SCENES[S.i];
+  S.elapsed+=dt*S.speed;
+  progFill.style.width=clamp(S.elapsed/sc.dur*100,0,100)+'%';
+  if(S.elapsed>=sc.dur){
+   if(S.i<SCENES.length-1)setScene(S.i+1,{play:true});
+   else finish();
+  }
+ }
+ /* typewriter */
+ if(!S.typeDone){
+  S.typeT+=dt;
+  var full=SCENES[S.i].vern;
+  var n=Math.min(full.length,Math.floor(S.typeT/.042));
+  if(n!==S.shown){S.shown=n;typeText.textContent=full.slice(0,n);}
+  if(n>=full.length){S.typeDone=true;bubbleCard.classList.add('done');}
+ }
+ /* sky lerp */
+ var k=1-Math.exp(-2.6*dt),changed=false;
+ for(var s=0;s<3;s++){
+  for(var c=0;c<3;c++){
+   var nv=skyCur[s][c]+(skyTarget[s][c]-skyCur[s][c])*k;
+   if(Math.abs(nv-skyCur[s][c])>.01)changed=true;
+   skyCur[s][c]=nv;
+  }
+ }
+ if(changed){
+  var sig=(skyCur[0][0]|0)+'-'+(skyCur[1][0]|0)+'-'+(skyCur[2][0]|0);
+  if(sig!==skyApplied){
+   skyApplied=sig;
+   skyStops[0].setAttribute('stop-color',rgbStr(skyCur[0]));
+   skyStops[1].setAttribute('stop-color',rgbStr(skyCur[1]));
+   skyStops[2].setAttribute('stop-color',rgbStr(skyCur[2]));
+  }
+ }
+ for(var c2=0;c2<3;c2++)accentCur[c2]+=(accentTarget[c2]-accentCur[c2])*k;
+ /* parallax */
+ var sy=window.scrollY||0;
+ if(sy<1000){plxEls.forEach(function(o){o.el.style.transform='translate3d(0,'+(sy*o.f)+'px,0)';});}
+ /* particles */
+ drawBg(dt);
+ if(fxW>2)drawFx(dt);
+ /* audio */
+ try{audioTick();}catch(e){}
+ requestAnimationFrame(tick);
+}
+document.addEventListener('visibilitychange',function(){
+ if(document.hidden){if(AC&&AC.state==='running')AC.suspend();}
+ else{lastT=performance.now();if(AC&&S.sound)AC.resume();}
+});
+
+/* ---------- init ---------- */
+setScene(0,{play:false,silent:true});
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
